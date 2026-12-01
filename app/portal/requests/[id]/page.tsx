@@ -28,6 +28,7 @@ import DeleteRecordButton from '@/components/portal/DeleteRecordButton';
 import ContractDurationField from '@/components/portal/ContractDurationField';
 import { useStaffRole } from '@/components/portal/useStaffRole';
 import { formatCount, toPipelineCounts, type RequestPipelineCounts } from '@/lib/requestPipelineCounts';
+import { selectionAtHeadcount } from '@/lib/headcount';
 
 const TEXT_FIELDS: [string, string?][] = [
   ['position_title'], ['sector'], ['headcount', 'number'],
@@ -200,6 +201,9 @@ function RequestFileInner() {
           <Stat label={ui.statInterviews} value={interviewCount} />
           <Stat label={ui.statOffers} value={`${offerCount} (${accepted})`} />
         </div>
+        {counts != null && selectionAtHeadcount(counts.selected, Number(req.headcount) || counts.headcount) ? (
+          <p role="status" className="text-xs font-semibold text-foreground">{t.selectionExceedsHeadcount}</p>
+        ) : null}
 
         <Card title={ui.status}>
           <p className="text-xs text-slate-600">{t.statusAutoNote}</p>

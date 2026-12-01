@@ -61,6 +61,7 @@ export type EmployerCandidateBrowserLabels = {
   selected: string;
   unselect: string;
   notPresented: string;
+  headcountFull: string;
   reject: string;
   rejected: string;
   undo: string;
@@ -85,6 +86,8 @@ type Props = {
   onUnselect: (candidate: EmployerCandidate) => void;
   onReject: (candidate: EmployerCandidate) => void;
   onConfirm: (candidate: EmployerCandidate) => void;
+  /** True when this request already has as many selections as its headcount. */
+  selectionBlocked?: (candidate: EmployerCandidate) => boolean;
   /** Match whose decision is being saved; its buttons are disabled meanwhile. */
   busyMatchId?: string | null;
   /** Export / PDF bar for the rows on screen (filtered, in the chosen order). */
@@ -118,6 +121,7 @@ export default function EmployerCandidateBrowser({
   onUnselect,
   onReject,
   onConfirm,
+  selectionBlocked,
   busyMatchId = null,
   renderExport,
 }: Props) {
@@ -130,6 +134,7 @@ export default function EmployerCandidateBrowser({
       onUnselect={onUnselect}
       onReject={onReject}
       onConfirm={onConfirm}
+      selectionBlocked={!!selectionBlocked?.(candidate)}
       busy={!!candidate.match_id && candidate.match_id === busyMatchId}
     />
   );
@@ -427,6 +432,7 @@ function CandidateActions({
   onUnselect,
   onReject,
   onConfirm,
+  selectionBlocked,
   busy,
 }: {
   candidate: EmployerCandidate;
@@ -436,6 +442,7 @@ function CandidateActions({
   onUnselect: (candidate: EmployerCandidate) => void;
   onReject: (candidate: EmployerCandidate) => void;
   onConfirm: (candidate: EmployerCandidate) => void;
+  selectionBlocked: boolean;
   busy: boolean;
 }) {
   const selectable = canDecideOnMatch(candidate);
@@ -496,13 +503,19 @@ function CandidateActions({
         <>
           <button
             type="button"
-            disabled={busy || !selectable}
+            disabled={busy || !selectable || selectionBlocked}
             title={selectable ? undefined : labels.notPresented}
+            aria-describedby={selectionBlocked ? `headcount-full-${candidate.match_id || candidate.id}` : undefined}
             onClick={() => onSelect(candidate)}
             className="cursor-pointer rounded-lg bg-emerald-50 px-3 py-1.5 font-bold text-emerald-700 hover:bg-emerald-100 disabled:cursor-not-allowed disabled:bg-disabled disabled:text-on-dark"
           >
             {labels.select}
           </button>
+          {selectionBlocked ? (
+            <p id={`headcount-full-${candidate.match_id || candidate.id}`} className="basis-full text-[11px] font-semibold text-foreground">
+              {labels.headcountFull}
+            </p>
+          ) : null}
           <button
             type="button"
             disabled={busy || !selectable}

@@ -572,6 +572,7 @@ export interface Translation {
   candidateSelectionRemoved?: string;
   selectionSaveFailed?: string;
   selectionNotPresented?: string;
+  selectionExceedsHeadcount?: string;
   rejectBtn?: string;
   rejectedBtn?: string;
   undoDecisionBtn?: string;
@@ -1360,6 +1361,7 @@ export const translations: Record<Language, Translation> = {
     candidateSelectionRemoved: '"{name}" seçtiğiniz adaylardan çıkarıldı.',
     selectionSaveFailed: 'Seçim kaydedilemedi. Lütfen tekrar deneyin.',
     selectionNotPresented: 'Bu aday size henüz sunulmadı. Sunulduktan sonra seçebilirsiniz.',
+    selectionExceedsHeadcount: 'Bu talep için kişi sayısı doldu.',
     rejectBtn: 'Reddet',
     rejectedBtn: 'Reddedildi',
     undoDecisionBtn: 'Kararı geri al',
@@ -1496,7 +1498,7 @@ export const translations: Record<Language, Translation> = {
     forgotPasswordSent: 'Bu adresle bir şifre hesabı varsa, yeni şifre seçmeniz için bir bağlantı gönderdik. İletideki kodu da kullanabilirsiniz.',
     forgotPasswordFail: 'E-posta gönderilemedi. Biraz sonra tekrar deneyin.',
     forgotPasswordHaveCode: 'Kodum veya bağlantım var',
-    accountExists: 'Bu e-posta ile zaten bir hesap var. Giriş yapın veya şifrenizi sıfırlayın.',
+    accountExists: 'Bu bilgilerle kayıtlı bir hesap olabilir. Giriş yapın veya şifremi unuttum.',
     passportExists: 'Bu pasaport numarası başka bir aday kaydında var. Pasaport numaranızla giriş yapın ya da Panova ile iletişime geçin.',
     phoneExists: 'Bu telefon numarası başka bir aday kaydında var. Telefon numaranızla giriş yapın ya da Panova ile iletişime geçin.',
     signInUnavailable: 'Giriş şu anda kullanılamıyor. Biraz sonra tekrar deneyin.',
@@ -2135,6 +2137,7 @@ export const translations: Record<Language, Translation> = {
     candidateSelectionRemoved: '"{name}" was removed from your selected candidates.',
     selectionSaveFailed: 'The selection could not be saved. Please try again.',
     selectionNotPresented: 'This candidate has not been presented to you yet. You can select them once they are presented.',
+    selectionExceedsHeadcount: 'This request has reached its headcount.',
     rejectBtn: 'Reject',
     rejectedBtn: 'Rejected',
     undoDecisionBtn: 'Undo decision',
@@ -2271,7 +2274,7 @@ export const translations: Record<Language, Translation> = {
     forgotPasswordSent: 'If a password account exists for this address, we sent a link to choose a new password. You can also use the code in that message.',
     forgotPasswordFail: 'The email could not be sent. Try again shortly.',
     forgotPasswordHaveCode: 'I have a code or link',
-    accountExists: 'An account already exists for this email. Sign in or reset your password.',
+    accountExists: 'An account may already be registered with these details. Sign in or use Forgot password.',
     passportExists: 'This passport number is already on a candidate record. Sign in with your passport or contact Panova.',
     phoneExists: 'This phone number is already on a candidate record. Sign in with your phone or contact Panova.',
     signInUnavailable: 'Sign-in is unavailable right now. Try again shortly.',
@@ -2910,6 +2913,7 @@ export const translations: Record<Language, Translation> = {
     candidateSelectionRemoved: '"{name}" u hoq nga kandidatët tuaj të zgjedhur.',
     selectionSaveFailed: 'Zgjedhja nuk u ruajt. Ju lutemi provoni përsëri.',
     selectionNotPresented: 'Ky kandidat nuk ju është paraqitur ende. Mund ta zgjidhni pasi të paraqitet.',
+    selectionExceedsHeadcount: 'Kjo kërkesë e ka mbushur numrin e personave.',
     rejectBtn: 'Refuzo',
     rejectedBtn: 'I refuzuar',
     undoDecisionBtn: 'Anulo vendimin',
@@ -3046,7 +3050,7 @@ export const translations: Record<Language, Translation> = {
     forgotPasswordSent: 'Nëse kjo adresë ka një llogari me fjalëkalim, dërguam një lidhje për fjalëkalim të ri. Mund të përdorni edhe kodin në atë letër.',
     forgotPasswordFail: 'E-maili nuk u dërgua. Provoni përsëri pas pak.',
     forgotPasswordHaveCode: 'Kam një kod ose lidhje',
-    accountExists: 'Me këtë e-mail ekziston tashmë një llogari. Hyni ose rivendosni fjalëkalimin.',
+    accountExists: 'Me këto të dhëna mund të ketë një llogari të regjistruar. Hyni ose përdorni "Kam harruar fjalëkalimin".',
     passportExists: 'Ky numër pasaporte është tashmë në një regjistrim kandidati. Hyni me pasaportën ose kontaktoni Panova.',
     phoneExists: 'Ky numër telefoni është tashmë në një regjistrim kandidati. Hyni me telefonin ose kontaktoni Panova.',
     signInUnavailable: 'Hyrja nuk është e disponueshme tani. Provoni përsëri pas pak.',
@@ -3411,6 +3415,7 @@ export const translations: Record<Language, Translation> = {
     candidateSelectionRemoved: 'تمت إزالة "{name}" من المرشحين الذين اخترتهم.',
     selectionSaveFailed: 'تعذر حفظ الاختيار. يرجى المحاولة مرة أخرى.',
     selectionNotPresented: 'لم يُعرض هذا المرشح عليكم بعد. يمكنكم اختياره بعد عرضه.',
+    selectionExceedsHeadcount: 'بلغ هذا الطلب عدد الأشخاص المطلوب.',
     rejectBtn: 'رفض',
     rejectedBtn: 'مرفوض',
     undoDecisionBtn: 'التراجع عن القرار',
@@ -3811,7 +3816,7 @@ export const translations: Record<Language, Translation> = {
     forgotPasswordSent: 'إذا كان لهذا العنوان حساب بكلمة مرور، أرسلنا رابطًا لاختيار كلمة مرور جديدة. يمكنك أيضًا استخدام الرمز في الرسالة.',
     forgotPasswordFail: 'تعذر إرسال الرسالة. حاول مرة أخرى بعد قليل.',
     forgotPasswordHaveCode: 'لدي رمز أو رابط',
-    accountExists: 'يوجد حساب بالفعل لهذا البريد. سجّل الدخول أو أعد تعيين كلمة المرور.',
+    accountExists: 'قد يكون هناك حساب مسجّل بهذه البيانات. سجّل الدخول أو استخدم نسيت كلمة المرور.',
     passportExists: 'رقم جواز السفر هذا مسجل لمرشح آخر. سجّل الدخول برقم الجواز أو تواصل مع بانوفا.',
     phoneExists: 'رقم الهاتف هذا مسجل لمرشح آخر. سجّل الدخول بالهاتف أو تواصل مع بانوفا.',
     signInUnavailable: 'تسجيل الدخول غير متاح الآن. حاول مرة أخرى بعد قليل.',
@@ -4459,6 +4464,7 @@ export const translations: Record<Language, Translation> = {
     candidateSelectionRemoved: '„{name}“ е отстранет од вашите избрани кандидати.',
     selectionSaveFailed: 'Изборот не беше зачуван. Обидете се повторно.',
     selectionNotPresented: 'Овој кандидат сè уште не ви е претставен. Можете да го изберете откако ќе биде претставен.',
+    selectionExceedsHeadcount: 'Ова барање го достигна бројот на лица.',
     rejectBtn: 'Одбиј',
     rejectedBtn: 'Одбиен',
     undoDecisionBtn: 'Поништи одлука',
@@ -4591,7 +4597,7 @@ export const translations: Record<Language, Translation> = {
     forgotPasswordSent: 'Ако оваа адреса има сметка со лозинка, испративме врска за нова лозинка. Можете да го користите и кодот од пораката.',
     forgotPasswordFail: 'Е-поштата не можеше да се испрати. Обидете се повторно наскоро.',
     forgotPasswordHaveCode: 'Имам код или врска',
-    accountExists: 'Веќе постои сметка со оваа е-пошта. Најавете се или ресетирајте ја лозинката.',
+    accountExists: 'Со овие податоци можеби веќе има регистрирана сметка. Најавете се или користете „Ја заборавив лозинката“.',
     passportExists: 'Овој број на пасош веќе е на запис за кандидат. Најавете се со пасошот или контактирајте ја Panova.',
     phoneExists: 'Овој телефонски број веќе е на запис за кандидат. Најавете се со телефонот или контактирајте ја Panova.',
     signInUnavailable: 'Најавата моментално не е достапна. Обидете се повторно наскоро.',

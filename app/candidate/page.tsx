@@ -47,6 +47,7 @@ import { ProfessionField } from '@/components/site/ProfessionField';
 import { localizeCatalogTitle, professionForSectorChange } from '@/lib/professions';
 import { homeCopy } from '@/lib/home-copy';
 import { canonicalPassport, canonicalPhone } from '@/lib/loginIdentifier';
+import { fetchRegistrationHint } from '@/lib/duplicateCandidate';
 import { canonicalNationality } from '@/lib/registrationCountries';
 import { candidateOfferResponse, offerMoney, offerStatusLabel } from '@/lib/offers';
 import { benefitLabels, benefitsText, offerBenefits } from '@/lib/benefits';
@@ -93,7 +94,6 @@ export default function CandidateDashboard() {
 
   const [authMode, setAuthMode] = useState<'login' | 'signup' | 'verify' | 'forgot' | 'exists'>('login');
   const [verifyEmail, setVerifyEmail] = useState('');
-  const [duplicateKind, setDuplicateKind] = useState<'email' | 'phone' | 'passport'>('email');
   const [linkIssue, setLinkIssue] = useState<'phone' | 'passport' | null>(null);
   const [fixValue, setFixValue] = useState('');
   
@@ -737,16 +737,17 @@ export default function CandidateDashboard() {
     const email = regEmail.trim().toLowerCase();
     const passport = canonicalPassport(regPassport);
     const phone = canonicalPhone(regPhone);
-    const showDuplicate = (kind: 'email' | 'phone' | 'passport') => {
-      setDuplicateKind(kind);
-      if (kind === 'email') setLoginInput(email);
-      else if (kind === 'phone') setLoginInput(phone || regPhone.trim());
-      else setLoginInput(passport);
+    const showExistingAccount = () => {
+      setLoginInput(email);
       setAuthMode('exists');
     };
     try {
-      // Public signup must not call the staff-only duplicate API (PII enumeration).
-      // Email clashes come from Auth; passport/phone uniqueness is enforced in the DB.
+      // Anonymous hint only: { exists }. Never the staff duplicate API (that one names the field).
+      const hint = await fetchRegistrationHint({ email, passport, phone });
+      if (hint === true) {
+        showExistingAccount();
+        return;
+      }
       const result = await beginPasswordSignup({
         email,
         password: regPassword,
@@ -764,7 +765,7 @@ export default function CandidateDashboard() {
         locale: currentLang,
       });
       if (result.status === 'exists') {
-        showDuplicate('email');
+        showExistingAccount();
         return;
       }
       if (result.status === 'error') {
@@ -1317,11 +1318,11 @@ export default function CandidateDashboard() {
               </div>
             ) : authMode === 'exists' ? (
               <AccountExistsNotice
-                message={(duplicateKind === 'phone' ? t.phoneExists : duplicateKind === 'passport' ? t.passportExists : t.accountExists) || ''}
+                message={t.accountExists || ''}
                 signInLabel={t.signInMenu || ''}
-                resetLabel={duplicateKind === 'email' ? (t.forgotPassword || '') : undefined}
+                resetLabel={t.forgotPassword || ''}
                 onSignIn={() => setAuthMode('login')}
-                onReset={duplicateKind === 'email' ? () => setAuthMode('forgot') : undefined}
+                onReset={() => setAuthMode('forgot')}
               />
             ) : authMode === 'forgot' ? (
               <ForgotPasswordPanel

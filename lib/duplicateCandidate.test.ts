@@ -12,6 +12,8 @@ const {
   duplicateFlags,
   flagsFor,
   registrationBlock,
+  registrationHint,
+  registrationHintBody,
 } = await import('./duplicateCandidate.ts');
 
 const LOCALES: Language[] = ['tr', 'en', 'mk', 'sq', 'ar'];
@@ -76,36 +78,90 @@ test('an existing email is reported before a passport or phone collision', () =>
   assert.equal(registrationBlock({ email: false, passport: false, phone: false }), null);
 });
 
-test('the account-exists copy is present in TR, EN, MK, SQ, and AR', () => {
-  assert.equal(translations.tr.accountExists, 'Bu e-posta ile zaten bir hesap var. Giriş yapın veya şifrenizi sıfırlayın.');
+test('the account-exists copy is the same generic sentence in TR, EN, MK, SQ, and AR', () => {
+  const generic: Record<Language, string> = {
+    tr: 'Bu bilgilerle kayıtlı bir hesap olabilir. Giriş yapın veya şifremi unuttum.',
+    en: 'An account may already be registered with these details. Sign in or use Forgot password.',
+    sq: 'Me këto të dhëna mund të ketë një llogari të regjistruar. Hyni ose përdorni "Kam harruar fjalëkalimin".',
+    ar: 'قد يكون هناك حساب مسجّل بهذه البيانات. سجّل الدخول أو استخدم نسيت كلمة المرور.',
+    mk: 'Со овие податоци можеби веќе има регистрирана сметка. Најавете се или користете „Ја заборавив лозинката“.',
+  };
+  const namesAField = /e-posta|email|pasaport|passport|telefon|phone|البريد|جواز|е-пошта|пасош/i;
   for (const lang of LOCALES) {
-    assert.equal(typeof translations[lang].accountExists, 'string');
+    assert.equal(translations[lang].accountExists, generic[lang]);
+    assert.equal(namesAField.test(translations[lang].accountExists || ''), false, lang);
     assert.equal(typeof translations[lang].passportExists, 'string');
     assert.equal(typeof translations[lang].phoneExists, 'string');
     assert.equal(typeof translations[lang].signInUnavailable, 'string');
     assert.equal(typeof translations[lang].duplicateCheckFailed, 'string');
-    assert.ok((translations[lang].accountExists || '').length > 10);
+    assert.ok((translations[lang].selectionExceedsHeadcount || '').length > 8, lang);
   }
 });
 
-test('candidate registration uses Auth for email clashes and does not probe the staff duplicate API', () => {
+test('the anonymous hint is only { exists } and a limit looks like a miss', () => {
+  const hinted = registrationHint({ email: true, passport: false, phone: true }, false);
+  assert.deepEqual(Object.keys(hinted), ['exists']);
+  assert.equal(hinted.exists, true);
+  assert.equal('email' in hinted, false);
+  assert.equal('passport' in hinted, false);
+  assert.equal('phone' in hinted, false);
+  assert.deepEqual(registrationHint({ email: false, passport: false, phone: false }, false), { exists: false });
+  assert.deepEqual(registrationHint({ email: true, passport: true, phone: true }, true), { exists: false });
+  assert.deepEqual(registrationHint(null, false), { exists: false });
+  assert.equal(registrationHintBody({ exists: true, email: 'secret@example.com' }), null);
+  assert.equal(registrationHintBody({ exists: true, passport: true }), null);
+  assert.equal(registrationHintBody({ exists: 'yes' }), null);
+  assert.deepEqual(registrationHintBody({ exists: false }), { exists: false });
+});
+
+test('candidate registration asks for an anonymous hint before the OTP and does not probe the staff duplicate API', () => {
   const page = readFileSync(new URL('../app/candidate/page.tsx', import.meta.url), 'utf8');
   const signup = page.slice(page.indexOf('const handleCandidateSignup'), page.indexOf('const saveCandidateFix'));
   assert.equal(signup.includes('checkCandidateDuplicate'), false);
+  assert.match(signup, /fetchRegistrationHint/);
+  assert.ok(signup.indexOf('fetchRegistrationHint') < signup.indexOf('beginPasswordSignup'));
+  assert.match(signup, /hint === true/);
   assert.match(signup, /beginPasswordSignup/);
   assert.match(signup, /status === 'exists'/);
-  assert.match(signup, /showDuplicate\('email'\)/);
+  assert.equal(signup.includes("showDuplicate('email')"), false);
   assert.equal(signup.includes('showVerify(result.email)'), true);
   const beforeVerify = signup.slice(0, signup.indexOf('showVerify(result.email)'));
   assert.match(beforeVerify, /status === 'exists'/);
+  assert.match(beforeVerify, /fetchRegistrationHint/);
+
+  const existsUi = page.slice(page.indexOf("authMode === 'exists'"), page.indexOf("authMode === 'forgot'"));
+  assert.match(existsUi, /accountExists/);
+  assert.match(existsUi, /signInMenu/);
+  assert.match(existsUi, /forgotPassword/);
+  assert.equal(existsUi.includes('phoneExists'), false);
+  assert.equal(existsUi.includes('passportExists'), false);
+  // The post-OTP passport/phone correction form is unchanged.
+  assert.match(page, /candidatePassportTaken/);
+  assert.match(page, /candidatePhoneTaken/);
 
   const route = readFileSync(new URL('../app/api/candidates/check-duplicate/route.ts', import.meta.url), 'utf8');
   assert.match(route, /candidate_duplicate_flags/);
   assert.match(route, /is_staff/);
   assert.match(route, /Authorization/);
+  assert.match(route, /status: 401/);
   assert.match(route, /email: flags\.email, passport: flags\.passport, phone: flags\.phone/);
   assert.equal(route.includes('.select('), false);
   assert.equal(route.includes('serviceKey'), true);
+  assert.equal(route.includes('registration-hint'), false);
+
+  const hintRoute = readFileSync(new URL('../app/api/candidates/registration-hint/route.ts', import.meta.url), 'utf8');
+  assert.match(hintRoute, /candidate_duplicate_flags/);
+  assert.match(hintRoute, /duplicateLookup/);
+  assert.match(hintRoute, /login_attempt_allowed/);
+  assert.match(hintRoute, /createHash\('sha256'\)/);
+  assert.match(hintRoute, /MAX_PER_IP = 5/);
+  assert.match(hintRoute, /MAX_PER_IDENTITY = 3/);
+  assert.match(hintRoute, /WINDOW_SECONDS = 10 \* 60/);
+  assert.match(hintRoute, /registrationHint\(/);
+  assert.equal(hintRoute.includes('is_staff'), false);
+  assert.equal(hintRoute.includes('status: 401'), false);
+  assert.equal(/NextResponse\.json\(\s*\{[^}]*\b(email|passport|phone)\b/.test(hintRoute), false);
+  assert.equal(hintRoute.includes('.select('), false);
 
   const sendMail = readFileSync(new URL('../app/api/send-email/route.ts', import.meta.url), 'utf8');
   assert.match(sendMail, /is_staff/);

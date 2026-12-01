@@ -78,6 +78,7 @@ import {
   sumPipelineCounts,
   type PipelineCountsIndex,
 } from '@/lib/requestPipelineCounts';
+import { isSelectionHeadcountError, selectionAtHeadcount } from '@/lib/headcount';
 import { formatInterviewTime, joinableMeetingUrl } from '@/lib/interviewMeeting';
 import { officialProcessText, startedEmployees, toPlacements, type EmployerPlacement } from '@/lib/employerPlacements';
 import ListExportBar from '@/components/portal/ListExportBar';
@@ -615,11 +616,26 @@ function EmployerPortalInner() {
 
   const [decidingMatchId, setDecidingMatchId] = useState<string | null>(null);
 
+  // Counts already on screen. Unknown counts do not disable Seç; the RPC still blocks.
+  const selectionFullFor = (candidate: EmployerCandidate) => {
+    if (candidate.employer_decision === 'selected') return false;
+    const requestId = candidate.active_request_id;
+    if (!requestId) return false;
+    const demand = jobDemands.find((row: { id?: string; headcount?: unknown }) => row.id === requestId);
+    const counts = pipelineCountsFor(pipelineCounts, requestId, demand?.headcount);
+    if (!counts) return false;
+    return selectionAtHeadcount(counts.selected, counts.headcount);
+  };
+
   // Saves the employer decision on the request match through the guarded RPC.
   const saveDecision = async (candidate: EmployerCandidate, decision: EmployerDecision) => {
     const name = candidate.full_name || '';
     if (!canDecideOnMatch(candidate)) {
       alert(t.selectionNotPresented || '');
+      return;
+    }
+    if (decision === 'selected' && candidate.employer_decision !== 'selected' && selectionFullFor(candidate)) {
+      alert(t.selectionExceedsHeadcount || '');
       return;
     }
     const previous = candidate.employer_decision;
@@ -633,7 +649,11 @@ function EmployerPortalInner() {
     setDecidingMatchId(null);
     if (error) {
       console.error('employer decision failed', error.code || error.message);
-      alert(error.message?.includes('not_presented') ? t.selectionNotPresented || '' : t.selectionSaveFailed || '');
+      alert(
+        isSelectionHeadcountError(error.message) ? t.selectionExceedsHeadcount || ''
+        : error.message?.includes('not_presented') ? t.selectionNotPresented || ''
+        : t.selectionSaveFailed || '',
+      );
       return;
     }
     const message =
@@ -1360,6 +1380,7 @@ function EmployerPortalInner() {
               selected: t.selectedBtn || '',
               unselect: t.unselectBtn || '',
               notPresented: t.selectionNotPresented || '',
+              headcountFull: t.selectionExceedsHeadcount || '',
               reject: t.rejectBtn || '',
               rejected: t.rejectedBtn || '',
               undo: t.undoDecisionBtn || '',
@@ -1380,6 +1401,7 @@ function EmployerPortalInner() {
             onUnselect={handleUnselectCandidate}
             onReject={handleRejectCandidate}
             onConfirm={handleConfirmDecision}
+            selectionBlocked={selectionFullFor}
             busyMatchId={decidingMatchId}
             renderExport={(rows) => exportBar('proposed-candidates', t.candidatesTitle, employerProposedRows(rows, currentLang, {
               sector: (sector) => sectorFilterLabel(sector, t),
