@@ -14,6 +14,7 @@ import { translations } from '@/lib/dictionary';
 import { canDecideForEmployer } from '@/lib/staffAccess';
 import { formatContractDuration } from '@/lib/contractDuration';
 import { isValidStaffDecisionReason, type EmployerDecision } from '@/lib/employerCandidateFilters';
+import { isSelectionHeadcountError, selectionAtHeadcount } from '@/lib/headcount';
 import { useStaffRole } from './useStaffRole';
 
 type DecisionMatch = { id: string; employer_decision?: string | null };
@@ -22,6 +23,7 @@ type DecisionMatch = { id: string; employer_decision?: string | null };
 const DECISION_RESULTS = new Set(['selected', 'not_suitable']);
 
 function decisionErrorMessage(t: (typeof translations)['tr'], message: string): string {
+  if (isSelectionHeadcountError(message)) return t.selectionExceedsHeadcount || message;
   if (/staff_role_not_allowed/.test(message)) return t.staffDecisionRoleDenied || message;
   if (/decision_reason_required|decision_reason_too_long/.test(message)) return t.staffDecisionReasonRequired || message;
   if (/not_presented/.test(message)) return t.selectionNotPresented || message;
@@ -122,9 +124,13 @@ export default function MatchPanel({ request, onClose }: Props) {
       m.candidate_id
     );
 
+  const selectedCount = matches.filter((m) => m.employer_decision === 'selected').length;
+  const atHeadcount = selectionAtHeadcount(selectedCount, Number(request?.headcount));
+  const selectionBlocked = (m: DecisionMatch) => atHeadcount && m.employer_decision !== 'selected';
+
   const openDecision = (m: DecisionMatch) => {
     setDecisionFor(m.id);
-    setDecisionValue(m.employer_decision === 'selected' ? 'rejected' : 'selected');
+    setDecisionValue(m.employer_decision === 'selected' || selectionBlocked(m) ? 'rejected' : 'selected');
     setDecisionReason('');
     setError('');
     setNotice('');
@@ -136,6 +142,10 @@ export default function MatchPanel({ request, onClose }: Props) {
       setError(t.staffDecisionReasonRequired || '');
       return;
     }
+    if (decisionValue === 'selected' && selectionBlocked(m)) {
+      setError(t.selectionExceedsHeadcount || '');
+      return;
+    }
     setBusy(true);
     setError('');
     const { error: rpcError } = await supabase.rpc('staff_decide_match', {
@@ -144,7 +154,10 @@ export default function MatchPanel({ request, onClose }: Props) {
       p_reason: decisionReason.trim(),
     });
     if (rpcError) {
-      setError(fill(t.staffDecisionFailed || '{message}', { message: decisionErrorMessage(t, rpcError.message || '') }));
+      const raw = rpcError.message || '';
+      setError(isSelectionHeadcountError(raw)
+        ? (t.selectionExceedsHeadcount || '')
+        : fill(t.staffDecisionFailed || '{message}', { message: decisionErrorMessage(t, raw) }));
     } else {
       setDecisionFor(null);
       setNotice(t.staffDecisionSaved || '');
@@ -157,8 +170,6 @@ export default function MatchPanel({ request, onClose }: Props) {
     if (!confirm(ui.confirmRemove)) return;
     run(async () => supabase.from('request_matches').delete().eq('id', m.id), `${ui.remove}: ${byId[m.candidate_id]?.full_name}`, m.candidate_id);
   };
-
-  const selectedCount = matches.filter((m) => m.employer_decision === 'selected').length;
 
   return (
     <>
@@ -179,6 +190,9 @@ export default function MatchPanel({ request, onClose }: Props) {
               {localizeCatalogTitle(request.position_title, currentLang)} · {request.employer_name} · {fill(ui.selectedOf, { selected: selectedCount, total: request.headcount })}
               {request.contract_type ? <> · ⏳ {formatContractDuration(request.contract_type, currentLang, t)}</> : null}
             </p>
+            {atHeadcount ? (
+              <p role="status" className="mt-1 text-xs font-semibold text-foreground">{t.selectionExceedsHeadcount}</p>
+            ) : null}
           </div>
           <button onClick={onClose} className="p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label={ui.close}><X className="w-5 h-5" /></button>
         </div>
@@ -254,7 +268,7 @@ export default function MatchPanel({ request, onClose }: Props) {
                       onChange={(e) => setDecisionValue(e.target.value as EmployerDecision)}
                       className="mt-1 w-full text-xs font-semibold border border-slate-300 rounded-lg px-2 py-2 bg-white text-slate-900 scheme-light"
                     >
-                      <option value="selected">{t.decisionSelectedOpt}</option>
+                      <option value="selected" disabled={selectionBlocked(m)}>{t.decisionSelectedOpt}</option>
                       <option value="rejected">{t.decisionRejectedOpt}</option>
                       {decided && <option value="pending">{t.decisionPendingOpt}</option>}
                     </select>
@@ -277,7 +291,7 @@ export default function MatchPanel({ request, onClose }: Props) {
                     </button>
                     <button
                       type="button"
-                      disabled={busy || !isValidStaffDecisionReason(decisionReason)}
+                      disabled={busy || !isValidStaffDecisionReason(decisionReason) || (decisionValue === 'selected' && selectionBlocked(m))}
                       onClick={() => saveStaffDecision(m)}
                       className="text-xs font-bold px-3 py-2 rounded-lg bg-emerald-700 text-white disabled:bg-disabled disabled:text-on-dark"
                     >

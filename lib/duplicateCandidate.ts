@@ -41,6 +41,24 @@ export function registrationBlock(flags: DuplicateFlags): DuplicateBlock | null 
   return null;
 }
 
+/**
+ * Anonymous signup hint. One boolean, never which field matched.
+ * `limited` forces false so a rate limit is indistinguishable from a miss.
+ */
+export function registrationHint(flags: DuplicateFlags | null, limited: boolean): { exists: boolean } {
+  if (limited || !flags) return { exists: false };
+  return { exists: flags.email || flags.passport || flags.phone };
+}
+
+/** Accept only `{ exists: boolean }`. Any extra key is refused so a field cannot leak through. */
+export function registrationHintBody(value: unknown): { exists: boolean } | null {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
+  const row = value as Record<string, unknown>;
+  const keys = Object.keys(row);
+  if (keys.length !== 1 || keys[0] !== 'exists' || typeof row.exists !== 'boolean') return null;
+  return { exists: row.exists };
+}
+
 export type DuplicateLookup = { email: string | null; passport: string | null; phone: string | null };
 
 export function duplicateLookup(input: { email?: unknown; passport?: unknown; phone?: unknown }): DuplicateLookup {
@@ -64,8 +82,33 @@ export function flagsFor(input: { email?: string; passport?: string; phone?: str
 }
 
 /**
+ * Anonymous pre-OTP warning. Returns true, false, or null when the check
+ * could not be completed. Null does not mean "no account".
+ */
+export async function fetchRegistrationHint(
+  input: { email: string; passport: string; phone: string },
+): Promise<boolean | null> {
+  try {
+    const response = await fetch('/api/candidates/registration-hint', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: input.email,
+        passport: input.passport,
+        phone: input.phone,
+      }),
+    });
+    if (!response.ok) return null;
+    const hint = registrationHintBody(await response.json());
+    return hint ? hint.exists : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
  * Staff-only: needs a signed-in access token. Public signup must not call this;
- * it relies on Auth / unique constraints instead of enumerating PII.
+ * it relies on the anonymous hint plus Auth / unique constraints.
  */
 export async function checkCandidateDuplicate(
   input: { email: string; passport: string; phone: string },
