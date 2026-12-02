@@ -30,7 +30,7 @@ export function AuthFooter({
     <footer className={cls}>
       <p className="font-semibold">{company.brandName}</p>
       <p className="mt-1">{presence}</p>
-      <p className="mt-1">{company.address}</p>
+      <p className="mt-1"><bdi>{company.address}</bdi></p>
       <p className="mt-1">
         <a className="hover:underline" href={`mailto:${company.email}`}>{company.email}</a>
       </p>
@@ -43,7 +43,7 @@ export function AuthFooter({
         ))}
       </p>
       <p className="mt-2 font-semibold">{a.turkeyOffice}</p>
-      <p className="mt-1">{company.turkey.addressLines.join(' · ')}</p>
+      <p className="mt-1"><bdi>{company.turkey.addressLines.join(' · ')}</bdi></p>
       <p className="mt-1">
         <a className="hover:underline" href={`mailto:${company.turkey.email}`}>{company.turkey.email}</a>
         {' · '}
@@ -51,7 +51,7 @@ export function AuthFooter({
       </p>
       <p className="mt-1">{a.siteTaxOffice} · {a.vkn} {company.turkey.vkn}</p>
       <p className="mt-2 font-semibold">{a.bangladeshOffice}</p>
-      <p className="mt-1">{company.bangladesh.addressLines.join(' · ')}</p>
+      <p className="mt-1"><bdi>{company.bangladesh.addressLines.join(' · ')}</bdi></p>
       <p className="mt-1">
         <a className="hover:underline" href={`mailto:${company.bangladesh.email}`}>{company.bangladesh.email}</a>
         {' · '}

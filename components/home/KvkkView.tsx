@@ -32,9 +32,9 @@ export default function KvkkView() {
 
         <section className="bg-white rounded-2xl border border-slate-200 p-5 space-y-2">
           <h2 className="font-extrabold text-slate-900">{k.controller}</h2>
-          <p>{company.legalName}</p>
-          <p>{k.shortName}: {company.shortName} / {company.shortNameMk}</p>
-          <p>{k.address}: {company.address}</p>
+          <p><bdi>{company.legalName}</bdi></p>
+          <p>{k.shortName}: <bdi>{company.shortName} / {company.shortNameMk}</bdi></p>
+          <p>{k.address}: <bdi>{company.address}</bdi></p>
           <p>
             {k.email}:{' '}
             <a className="text-brand font-semibold" href={`mailto:${company.email}`}>{company.email}</a>
@@ -48,14 +48,14 @@ export default function KvkkView() {
           </ul>
           <p>EMBS: {company.embs} · {k.taxId}: {company.taxId}</p>
           <p className="pt-2">
-            {a.turkeyOffice}: {company.turkey.addressLines.join(', ')}. {a.phone}:{' '}
+            {a.turkeyOffice}: <bdi>{company.turkey.addressLines.join(', ')}</bdi>. {a.phone}:{' '}
             <a className="text-brand font-semibold" href={`tel:${company.turkey.phone.tel}`}>{company.turkey.phone.display}</a>
             . {k.email}:{' '}
             <a className="text-brand font-semibold" href={`mailto:${company.turkey.email}`}>{company.turkey.email}</a>
             . {a.siteTaxOffice}, {a.vkn} {company.turkey.vkn}.
           </p>
           <p>
-            {a.bangladeshOffice}: {company.bangladesh.addressLines.join(', ')}. {a.phone}:{' '}
+            {a.bangladeshOffice}: <bdi>{company.bangladesh.addressLines.join(', ')}</bdi>. {a.phone}:{' '}
             <a className="text-brand font-semibold" href={`tel:${company.bangladesh.phone.tel}`}>{company.bangladesh.phone.display}</a>
             . {k.email}:{' '}
             <a className="text-brand font-semibold" href={`mailto:${company.bangladesh.email}`}>{company.bangladesh.email}</a>.

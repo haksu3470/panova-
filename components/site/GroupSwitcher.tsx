@@ -20,13 +20,15 @@ const UNITS: { key: GroupUnit; href: string | null }[] = [
 
 type Labels = Record<GroupUnit, string> & { short: Record<GroupUnit, string>; soon: string; nav: string; home: string };
 
-const LABELS: Record<'tr' | 'en' | 'mk', Labels> = {
+const LABELS: Record<Language, Labels> = {
   tr: { hr: 'İnsan Kaynakları', agri: 'Tarım ve Hayvancılık', construction: 'İnşaat', trade: 'Trade', social: 'Sosyal Projeler', short: { hr: 'İK', agri: 'Tarım', construction: 'İnşaat', trade: 'Trade', social: 'Sosyal' }, soon: 'yakında', nav: 'Panova Group birimleri', home: 'Ana sayfa' },
   en: { hr: 'Human Resources', agri: 'Agriculture & Livestock', construction: 'Construction', trade: 'Trade', social: 'Social Projects', short: { hr: 'HR', agri: 'Agriculture', construction: 'Construction', trade: 'Trade', social: 'Social' }, soon: 'soon', nav: 'Panova Group units', home: 'Home' },
   mk: { hr: 'Човечки ресурси', agri: 'Земјоделство и сточарство', construction: 'Градежништво', trade: 'Трговија', social: 'Социјални проекти', short: { hr: 'ЧР', agri: 'Земјоделство', construction: 'Градежништво', trade: 'Трговија', social: 'Социјални' }, soon: 'наскоро', nav: 'Единици на Panova Group', home: 'Почетна' },
+  sq: { hr: 'Burime Njerëzore', agri: 'Bujqësi dhe Blegtori', construction: 'Ndërtim', trade: 'Tregti', social: 'Projekte Sociale', short: { hr: 'BNJ', agri: 'Bujqësi', construction: 'Ndërtim', trade: 'Tregti', social: 'Sociale' }, soon: 'së shpejti', nav: 'Njësitë e Panova Group', home: 'Faqja kryesore' },
+  ar: { hr: 'الموارد البشرية', agri: 'الزراعة والثروة الحيوانية', construction: 'البناء', trade: 'التجارة', social: 'المشاريع الاجتماعية', short: { hr: 'الموارد البشرية', agri: 'الزراعة', construction: 'البناء', trade: 'التجارة', social: 'اجتماعية' }, soon: 'قريبًا', nav: 'وحدات Panova Group', home: 'الصفحة الرئيسية' },
 };
 
-const labelsFor = (lang: Language) => (lang === 'tr' || lang === 'mk' ? LABELS[lang] : LABELS.en);
+const labelsFor = (lang: Language) => LABELS[lang] ?? LABELS.en;
 
 /** İnce koyu grup şeridi — header'ın en üstüne, tam genişlikte. */
 export function GroupStrip({ active, lang }: { active: GroupUnit; lang: Language }) {
@@ -74,7 +76,7 @@ export function GroupBrand({ active, lang }: { active: GroupUnit; lang: Language
       <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-9 w-auto shrink-0 object-contain sm:h-12" />
       <span className="min-w-0 leading-tight">
         <span className="block text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">PANOVA</span>
-        <span className="block truncate text-[11px] font-semibold text-emerald-700 sm:text-xs">{l[active]}</span>
+        <span className="block text-[11px] font-semibold text-emerald-700 sm:truncate sm:text-xs">{l[active]}</span>
       </span>
     </Link>
   );
