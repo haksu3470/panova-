@@ -203,7 +203,7 @@ export default function HomePage() {
                 <div className="space-y-1.5">
                   <p className="font-extrabold text-slate-900">{h.about.northMacedonia} · Struga</p>
                   <p>{registry.shortName}</p>
-                  <p>{registry.address}</p>
+                  <p><bdi>{registry.address}</bdi></p>
                   <p>
                     <a className="font-semibold text-brand" href={`mailto:${registry.email}`}>{registry.email}</a>
                   </p>
@@ -215,7 +215,7 @@ export default function HomePage() {
                 </div>
                 <div className="space-y-1.5 border-t border-slate-200 pt-3">
                   <p className="font-extrabold text-slate-900">{h.about.turkeyOffice} · {registry.turkey.city}</p>
-                  {registry.turkey.addressLines.map((line) => <p key={line}>{line}</p>)}
+                  {registry.turkey.addressLines.map((line) => <p key={line}><bdi>{line}</bdi></p>)}
                   <p>
                     <a className="font-semibold text-brand" href={`mailto:${registry.turkey.email}`}>{registry.turkey.email}</a>
                   </p>
@@ -226,7 +226,7 @@ export default function HomePage() {
                 </div>
                 <div className="space-y-1.5 border-t border-slate-200 pt-3">
                   <p className="font-extrabold text-slate-900">{h.about.bangladeshOffice} · {registry.bangladesh.city}</p>
-                  {registry.bangladesh.addressLines.map((line) => <p key={line}>{line}</p>)}
+                  {registry.bangladesh.addressLines.map((line) => <p key={line}><bdi>{line}</bdi></p>)}
                   <p>
                     <a className="font-semibold text-brand" href={`mailto:${registry.bangladesh.email}`}>{registry.bangladesh.email}</a>
                   </p>

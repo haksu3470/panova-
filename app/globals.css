@@ -44,6 +44,15 @@ body {
 }
 
 @layer base {
+  /* Phone numbers and e-mail addresses read left to right even on Arabic pages (K1). */
+  a[href^="tel:"],
+  a[href^="mailto:"] {
+    direction: ltr;
+    unicode-bidi: isolate;
+  }
+  a[href^="tel:"] {
+    white-space: nowrap;
+  }
   /* Uncolored text inside a surface stays readable if a parent color is wrong. */
   :where(.bg-white, .bg-slate-50, .bg-slate-100, .bg-card, .bg-background) {
     color: var(--color-foreground);
