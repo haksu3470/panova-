@@ -35,7 +35,10 @@ export function GroupStrip({ active, lang }: { active: GroupUnit; lang: Language
     <div className="bg-[#173404] text-[#C0DD97]">
       <nav aria-label={l.nav} className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
         <ul className="flex h-8 items-center gap-4 overflow-x-auto whitespace-nowrap text-xs [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden">
-          <li className="shrink-0 font-bold tracking-[0.14em] opacity-75">PANOVA GROUP</li>
+          <li className="flex h-full shrink-0 items-center">
+            {/* Kural (02.12): şeritteki PANOVA GROUP her sayfada ana sayfaya, birim logosu kendi birim sayfasına gider. */}
+            <Link href="/" title={l.home} className="font-bold tracking-[0.14em] opacity-75 transition hover:text-white hover:opacity-100">PANOVA GROUP</Link>
+          </li>
           {UNITS.map(({ key, href }) => {
             const text = (
               <>
@@ -70,7 +73,7 @@ export function GroupStrip({ active, lang }: { active: GroupUnit; lang: Language
 export function GroupBrand({ active, lang }: { active: GroupUnit; lang: Language }) {
   const l = labelsFor(lang);
   return (
-    <Link href={UNITS.find((u) => u.key === active)?.href ?? '/'} title={l.home} className="flex min-w-0 items-center gap-2 hover:opacity-90 sm:gap-3">
+    <Link href={UNITS.find((u) => u.key === active)?.href ?? '/'} title={l[active]} className="flex min-w-0 items-center gap-2 hover:opacity-90 sm:gap-3">
       <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-9 w-auto shrink-0 object-contain sm:h-12" />
       <span className="min-w-0 leading-tight">
         <span className="block text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">PANOVA</span>
