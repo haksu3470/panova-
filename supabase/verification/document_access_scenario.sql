@@ -1,6 +1,6 @@
 -- Document access check for the portal downloads and PDFs (PR #142).
 -- Who can reach whose document: own candidate yes, another candidate no,
--- an employer no, anon no; employer candidate list = own presented matches.
+-- an employer no (for a candidate it has not selected; see employer_document_access.sql), anon no.
 --
 -- NOTHING IS KEPT: begin; ... rollback;  No insert, update or delete on real
 -- tables. Run in the Supabase SQL Editor as postgres.
@@ -51,6 +51,9 @@ begin
   select e.id, e.auth_user_id into v_e, v_e_uid
   from public.employers e
   where e.auth_user_id is not null
+    and not exists (  -- an employer that selected A may read A's approved files (employer_document_access.sql)
+      select 1 from public.request_matches m join public.job_requests r on r.id = m.request_id
+      where m.candidate_id = v_a and r.employer_id = e.id and m.employer_decision = 'selected')
   order by (exists (select 1 from public.job_requests r where r.employer_id = e.id)) desc
   limit 1;
 

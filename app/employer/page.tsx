@@ -58,6 +58,7 @@ import { HeaderActions, PageHeader } from '@/components/site/PageHeader';
 import { readStoredLanguage, syncDocumentLanguage, writeStoredLanguage } from '@/lib/site-language';
 import { EuropeanCountryOptions } from '@/components/site/EuropeanCountryOptions';
 import EmployerCandidateBrowser from './components/EmployerCandidateBrowser';
+import EmployerCandidateDocuments from './components/EmployerCandidateDocuments';
 import { guideNavLabel } from '@/lib/guides-nav';
 import CandidateYouTube from '@/components/candidate/CandidateYouTube';
 import { releaseCopy, supportStatusLabel } from '@/lib/release-copy';
@@ -615,6 +616,7 @@ function EmployerPortalInner() {
   };
 
   const [decidingMatchId, setDecidingMatchId] = useState<string | null>(null);
+  const [docsCandidate, setDocsCandidate] = useState<{ id: string; name: string } | null>(null);
 
   // Counts already on screen. Unknown counts do not disable Seç; the RPC still blocks.
   const selectionFullFor = (candidate: EmployerCandidate) => {
@@ -1393,6 +1395,7 @@ function EmployerPortalInner() {
               videoEmpty: t.youtubeVideoEmpty || '',
               videoWatch: t.youtubeVideoWatch || t.watchVideo,
               videoOpen: t.youtubeVideoOpen || '',
+              documents: t.empDocsBtn || '',
             }}
             lang={currentLang}
             sectorLabel={(sector) => sectorFilterLabel(sector, t)}
@@ -1401,6 +1404,7 @@ function EmployerPortalInner() {
             onUnselect={handleUnselectCandidate}
             onReject={handleRejectCandidate}
             onConfirm={handleConfirmDecision}
+            onDocuments={(candidate) => setDocsCandidate({ id: candidate.id, name: candidate.full_name || '' })}
             selectionBlocked={selectionFullFor}
             busyMatchId={decidingMatchId}
             renderExport={(rows) => exportBar('proposed-candidates', t.candidatesTitle, employerProposedRows(rows, currentLang, {
@@ -1408,6 +1412,15 @@ function EmployerPortalInner() {
               decision: (row) => (row.employer_decision === 'selected' ? t.selectedBtn : row.employer_decision === 'rejected' ? t.rejectedBtn : '') || '',
             }))}
           />
+          {docsCandidate && (
+            <EmployerCandidateDocuments
+              t={t}
+              docTypes={ui.docTypes}
+              candidateId={docsCandidate.id}
+              candidateName={docsCandidate.name}
+              onClose={() => setDocsCandidate(null)}
+            />
+          )}
           </section>
         )}
 
