@@ -73,6 +73,8 @@ declare
   n int; ok boolean; err text;
   e text := pg_temp.v('e_uid'); e2 text := pg_temp.v('e2_uid');
   s text := pg_temp.v('s'); doc text := pg_temp.v('doc'); path text := pg_temp.v('path');
+  -- read before impersonating: the authenticated role cannot read _ctx
+  na text := pg_temp.v('na'); x text := pg_temp.v('x'); xpath text := pg_temp.v('xpath');
 begin
   if e is null then
     perform pg_temp.rec('1', 'İşveren hesabı', null, 'girişli işveren yok');
@@ -107,28 +109,28 @@ begin
     perform pg_temp.rec('4', 'Listede onaysız belge yok', n = 0, n || ' onaysız');
   end if;
 
-    if pg_temp.v('na') is null then
+    if na is null then
       perform pg_temp.rec('5', 'İşveren onaysız belgenin adresini alamaz', null, 'onaysız dosyalı belge yok');
     else
       begin
-        perform pg_temp.as_user(e); perform public.log_document_access(pg_temp.v('na')::uuid); reset role;
+        perform pg_temp.as_user(e); perform public.log_document_access(na::uuid); reset role;
         ok := false; err := 'hata vermedi';
       exception when others then reset role; ok := sqlerrm ilike '%forbidden%'; err := sqlerrm;
       end;
       perform pg_temp.rec('5', 'İşveren onaysız belgenin adresini alamaz', ok, err);
     end if;
 
-    if pg_temp.v('x') is null then
+    if x is null then
       perform pg_temp.rec('6', 'İşveren seçmediği adayın belgesini alamaz', null, 'uygun belge yok');
     else
       begin
-        perform pg_temp.as_user(e); perform public.log_document_access(pg_temp.v('x')::uuid); reset role;
+        perform pg_temp.as_user(e); perform public.log_document_access(x::uuid); reset role;
         ok := false; err := 'hata vermedi';
       exception when others then reset role; ok := sqlerrm ilike '%forbidden%'; err := sqlerrm;
       end;
       perform pg_temp.rec('6a', 'İşveren seçmediği adayın belgesi için adres alamaz', ok, err);
       perform pg_temp.as_user(e);
-      select count(*) into n from storage.objects where bucket_id = 'candidate-files' and name = pg_temp.v('xpath');
+      select count(*) into n from storage.objects where bucket_id = 'candidate-files' and name = xpath;
       reset role;
       perform pg_temp.rec('6b', 'İşveren seçmediği adayın dosyasını depoda göremez', n = 0, n || ' dosya');
     end if;
