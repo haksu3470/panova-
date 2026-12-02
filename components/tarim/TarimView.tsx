@@ -54,6 +54,8 @@ function Photo({ name, caption, className = '' }: { name: string; caption: strin
 export default function TarimView() {
   const { currentLang, changeLanguage } = useSiteLanguage();
   const c = tarimCopy[currentLang] ?? tarimCopy.en;
+  // Tarım sayfası TR/EN/MK; SQ ve AR İngilizce açılır, şerit ve KVKK onayı da sayfanın diliyle gelir.
+  const pageLang = currentLang === 'tr' || currentLang === 'mk' ? currentLang : 'en';
   const k = c.contact;
   const rootRef = useRef<HTMLDivElement>(null);
   useHomeMotion(rootRef, [currentLang]);
@@ -105,9 +107,9 @@ export default function TarimView() {
     // Arapça seçiliyken metin İngilizce gösterildiği için yön soldan sağa kalır.
     <div ref={rootRef} dir="ltr" className="min-h-screen overflow-x-clip bg-slate-50 font-sans text-slate-900">
       <header className="sticky top-0 z-50 border-b border-slate-200 bg-white">
-        <GroupStrip active="agri" lang={currentLang} />
+        <GroupStrip active="agri" lang={pageLang} />
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-3 sm:h-20 sm:px-6 lg:px-8">
-          <GroupBrand active="agri" lang={currentLang} />
+          <GroupBrand active="agri" lang={pageLang} />
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <LanguageSwitcher currentLang={currentLang} onChange={changeLanguage} />
             <a href="#teklif" className="hidden items-center gap-1.5 rounded-xl bg-slate-900 px-3.5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-slate-800 sm:inline-flex">
@@ -427,7 +429,7 @@ export default function TarimView() {
                   <textarea id="t-notes" rows={3} value={form.notes} onChange={set('notes')} className={input} />
                 </div>
                 <div className="sm:col-span-2">
-                  <KvkkConsent id="tarim-kvkk" checked={kvkk} onChange={setKvkk} copy={releaseCopy[currentLang]} />
+                  <KvkkConsent id="tarim-kvkk" checked={kvkk} onChange={setKvkk} copy={releaseCopy[pageLang]} />
                 </div>
                 {state === 'error' && (
                   <p role="alert" className="text-sm font-semibold text-red-700 sm:col-span-2">

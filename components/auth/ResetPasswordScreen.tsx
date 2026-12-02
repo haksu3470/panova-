@@ -25,6 +25,7 @@ import {
 } from '@/lib/passwordReset';
 import { useSiteLanguage } from '@/lib/site-language';
 import { supabase } from '@/lib/supabase';
+import { homeCopy } from '@/lib/home-copy';
 
 type Phase = 'checking' | 'link-error' | 'prove' | 'choose' | 'google' | 'saved';
 
@@ -147,7 +148,7 @@ export default function ResetPasswordScreen({ audience }: { audience: ResetAudie
       <PageHeader
         variant="bar"
         start={
-          <Link href="/" title="Ana sayfa" className="inline-flex items-center gap-3 hover:opacity-90">
+          <Link href="/" title={homeCopy[currentLang].kvkk.home} className="inline-flex items-center gap-3">
             <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto object-contain shrink-0" />
             <span className="font-extrabold text-slate-800 text-sm tracking-wide">PANOVA PORTAL</span>
           </Link>

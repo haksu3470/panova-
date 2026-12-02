@@ -88,7 +88,7 @@ test('employees: flight date, cities and start date in; flight number and follow
 
 test('values: labels from the page copy, localized country, number and date, money with currency', () => {
   assert.deepEqual(outputs.requests[0], {
-    position_title: 'Kalıpçı', headcount: 2, city: 'Skopje', country: 'Kuzey Makedonya',
+    position_title: 'Kalıpçı / marangoz', headcount: 2, city: 'Skopje', country: 'Kuzey Makedonya',
     monthly_net_salary: '1.300', currency: 'EUR', contract_type: 'D:12 ay',
     target_start_date: '01.12.2026', status: 'R:new_request', created_at: '10.11.2026',
   });

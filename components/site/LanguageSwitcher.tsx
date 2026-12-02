@@ -103,7 +103,7 @@ export function LanguageSwitcher({
           : 'inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-slate-100 px-2 py-1.5 text-xs font-bold tracking-wide text-foreground shadow-sm hover:bg-slate-200 sm:px-2.5 sm:py-2'}
       >
         <span aria-hidden className="inline-flex"><FlagIcon code={current.name} /></span>
-        <span aria-hidden>{current.name}</span>
+        <span aria-hidden>{current.code.toUpperCase()}</span>
         <ChevronDown aria-hidden className={`h-3 w-3 shrink-0 opacity-70 ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -134,7 +134,7 @@ export function LanguageSwitcher({
                       : 'flex w-full items-center gap-2 whitespace-nowrap rounded-lg bg-white px-2 py-1.5 text-start text-xs font-semibold text-foreground hover:bg-slate-100'}
                 >
                   <span aria-hidden className="inline-flex"><FlagIcon code={lang.name} /></span>
-                  <span aria-hidden className="w-6 shrink-0 tracking-wide">{lang.name}</span>
+                  <span aria-hidden className="w-6 shrink-0 tracking-wide">{lang.code.toUpperCase()}</span>
                   <span className="font-medium">{lang.label}</span>
                 </button>
               </li>

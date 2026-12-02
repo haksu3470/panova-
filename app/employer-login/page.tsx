@@ -238,7 +238,7 @@ export default function EmployerLoginPage() {
         variant="bar"
         className="max-w-7xl mx-auto md:p-6"
         start={
-          <Link href="/" title="Ana sayfa" className="inline-flex items-center gap-3 hover:opacity-90">
+          <Link href="/" title={homeCopy[currentLang].kvkk.home} className="inline-flex items-center gap-3">
             <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto object-contain shrink-0" />
             <div className="text-lg font-black text-slate-900 tracking-tight">PANOVA PORTAL</div>
           </Link>

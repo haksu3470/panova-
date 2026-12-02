@@ -174,14 +174,14 @@ export default function HomePage() {
                   <>
                     <div className="flex items-start justify-between gap-3">
                       <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${ready ? 'bg-emerald-50 ring-1 ring-emerald-100' : 'bg-slate-100'}`}>
-                        <Icon aria-hidden className={`h-6 w-6 ${ready ? 'text-brand' : 'text-slate-400'}`} />
+                        <Icon aria-hidden className={`h-6 w-6 ${ready ? 'text-brand' : 'text-muted-foreground'}`} />
                       </span>
-                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${here ? 'bg-emerald-100 text-emerald-800' : ready ? 'bg-slate-900 text-white' : 'border border-dashed border-slate-300 text-slate-500'}`}>
+                      <span className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${here ? 'bg-emerald-100 text-emerald-800' : ready ? 'bg-slate-900 text-white' : 'border border-dashed border-slate-300 text-muted-foreground'}`}>
                         {here ? u.here : ready ? u.visit : u.soon}
                       </span>
                     </div>
-                    <h3 className={`mt-4 font-extrabold text-base ${ready ? 'text-slate-900' : 'text-slate-500'}`}>{unit.name}</h3>
-                    <p className={`mt-1 text-sm leading-relaxed ${ready ? 'text-slate-600' : 'text-slate-400'}`}>{unit.tagline}</p>
+                    <h3 className={`mt-4 font-extrabold text-base ${ready ? 'text-slate-900' : 'text-muted-foreground'}`}>{unit.name}</h3>
+                    <p className={`mt-1 text-sm leading-relaxed ${ready ? 'text-slate-600' : 'text-muted-foreground'}`}>{unit.tagline}</p>
                   </>
                 );
                 const cls = `home-reveal block h-full rounded-2xl border p-5 text-start ${i === GROUP_UNITS.length - 1 ? 'sm:col-span-2' : ''}`;
