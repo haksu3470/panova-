@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import GuidesPrintScreen from '@/components/guides/GuidesPrintScreen';
 
 export const metadata: Metadata = {
-  title: 'Guides (print)',
+  title: 'Kılavuzlar (yazdır)',
   robots: { index: false },
 };
 
