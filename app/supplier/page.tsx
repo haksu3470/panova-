@@ -83,7 +83,7 @@ export default function SupplierCandidateRegister() {
         <PageHeader
           variant="plain"
           // eslint-disable-next-line @next/next/no-img-element -- same plain logo as the other page headers
-          start={<Link href="/" aria-label="Ana sayfa" title="Ana sayfa" className="shrink-0 inline-flex"><img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto rounded-xl bg-white object-contain shrink-0" /></Link>}
+          start={<Link href="/" aria-label={homeCopy[currentLang].kvkk.home} title={homeCopy[currentLang].kvkk.home} className="shrink-0 inline-flex"><img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto rounded-xl bg-white object-contain shrink-0" /></Link>}
           actions={<HeaderActions lang={currentLang} onLanguageChange={changeLanguage} homeLabel={t.returnHome} tone="dark" />}
         />
 

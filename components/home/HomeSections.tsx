@@ -297,7 +297,7 @@ export function SiteFooter({ lang }: { lang: Language }) {
     <footer className="bg-slate-950 text-on-dark-muted px-4 sm:px-6 lg:px-8 pt-14 pb-8">
       <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
-          <Link href="/" title="Ana sayfa" className="hover:opacity-90 flex items-center gap-3">
+          <Link href="/" title={homeCopy[lang].kvkk.home} className="flex items-center gap-3">
             <img src="/logo.png" alt="" width={1051} height={725} className="h-12 w-auto rounded-lg bg-white object-contain" />
             <div className="text-white font-black text-xl">PANOVA</div>
           </Link>

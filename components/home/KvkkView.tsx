@@ -17,12 +17,12 @@ export default function KvkkView() {
       <PageHeader
         variant="bar"
         start={
-          <Link href="/" className="inline-flex items-center gap-2 font-black tracking-tight text-slate-900">
+          <Link href="/" title={k.home} className="inline-flex items-center gap-2 font-black tracking-tight text-slate-900">
             <img src="/logo.png" alt="" width={1051} height={725} className="h-9 w-auto object-contain" />
             PANOVA
           </Link>
         }
-        actions={<HeaderActions lang={currentLang} onLanguageChange={changeLanguage} homeLabel={k.home} />}
+        actions={<HeaderActions lang={currentLang} onLanguageChange={changeLanguage} homeLabel={homeCopy[currentLang].admin.home} />}
       />
       <main className="max-w-3xl mx-auto px-4 py-10 space-y-6 text-sm leading-relaxed text-slate-700">
         <div>

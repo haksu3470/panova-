@@ -64,7 +64,7 @@ function AdminDashboardPageInner() {
         actions={<HeaderActions lang={lang} onLanguageChange={changeLanguage} homeLabel={t.returnHome || a.home} tone="dark" />}
       >
         {/* bg repeats the dark header so the contrast check sees the real background */}
-        <Link href="/" title="Ana sayfa" className="hover:opacity-90 flex items-center gap-3 bg-slate-800">
+        <Link href="/" title={homeCopy[lang].kvkk.home} className="flex items-center gap-3 bg-slate-800">
           <img src="/logo.png" alt="" width={1051} height={725} className="h-12 w-auto rounded-xl bg-white object-contain shrink-0" />
           <div>
             <p className="text-sm font-black tracking-tight text-white leading-none">PANOVA</p>

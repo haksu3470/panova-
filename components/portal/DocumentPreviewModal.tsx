@@ -151,7 +151,7 @@ export default function DocumentPreviewModal({ t, name, fileUrl, fileName, docum
                 </a>
               </>
             ) : null}
-            <button onClick={onClose} aria-label={t.docPreviewClose} className="p-1.5 bg-slate-800 rounded-full text-on-dark-muted cursor-pointer hover:bg-slate-700"><X className="w-5 h-5" /></button>
+            <button onClick={onClose} className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-800 rounded-full text-xs font-bold text-on-dark cursor-pointer hover:bg-slate-700"><X className="w-4 h-4" aria-hidden="true" /> {t.docPreviewClose}</button>
           </div>
         </div>
         <div className="p-4 flex-1 overflow-auto flex justify-center items-center bg-slate-100 min-h-[40vh]">

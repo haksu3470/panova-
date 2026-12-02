@@ -618,7 +618,7 @@ export default function PortalPage() {
         <PageHeader
           variant="bar"
           start={
-            <Link href="/" title="Ana sayfa" className="inline-flex items-center gap-3 hover:opacity-90">
+            <Link href="/" title={homeCopy[currentLang].kvkk.home} className="inline-flex items-center gap-3">
               <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto object-contain shrink-0" />
               <span className="font-extrabold text-slate-800 text-sm tracking-wide">PANOVA PORTAL</span>
             </Link>
@@ -743,7 +743,7 @@ export default function PortalPage() {
         <PageHeader
           start={
           <>
-          <Link href="/" title="Ana sayfa" className="hover:opacity-90 flex items-center gap-3">
+          <Link href="/" title={homeCopy[currentLang].kvkk.home} className="flex items-center gap-3">
             <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto object-contain shrink-0" />
             <div>
               <div className="flex items-center gap-2 text-emerald-700 font-bold text-xs mb-0.5">

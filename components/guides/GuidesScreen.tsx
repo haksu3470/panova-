@@ -10,6 +10,7 @@ import { guidesHome, guidesPrintHref, printButtonLabel, type GuidesCopy } from '
 import { useSiteLanguage } from '@/lib/site-language';
 import GuidesHub from '@/components/guides/GuidesHub';
 import { useGuidesViewer } from '@/components/guides/useGuidesViewer';
+import { homeCopy } from '@/lib/home-copy';
 
 export default function GuidesScreen() {
   const { currentLang, changeLanguage, isRtl } = useSiteLanguage();
@@ -35,7 +36,7 @@ export default function GuidesScreen() {
       <div className="mx-auto max-w-7xl space-y-4 sm:space-y-6">
         <PageHeader
           start={
-          <Link href="/" title="Ana sayfa" className="hover:opacity-90 flex items-center gap-3">
+          <Link href="/" title={homeCopy[currentLang].kvkk.home} className="flex items-center gap-3">
             <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto shrink-0 object-contain" />
             <div>
               <div className="mb-0.5 flex items-center gap-2 text-xs font-bold text-emerald-700">

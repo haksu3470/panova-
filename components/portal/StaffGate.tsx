@@ -95,7 +95,10 @@ export default function StaffGate({ children }: { children: React.ReactNode }) {
   return (
     <div className={`min-h-screen flex items-center justify-center p-6 ${isRtl ? 'rtl' : 'ltr'}`} dir={isRtl ? 'rtl' : 'ltr'}>
       <div className="max-w-sm w-full bg-white border rounded-2xl p-6 text-center space-y-3 shadow-sm">
-        <div className="flex justify-center">
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/" title={homeCopy[currentLang].kvkk.home} className="inline-flex shrink-0">
+            <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto object-contain" />
+          </Link>
           <LanguageSwitcher currentLang={currentLang} onChange={changeLanguage} />
         </div>
         <h1 className="text-lg font-bold text-slate-900">

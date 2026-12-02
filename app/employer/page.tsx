@@ -91,6 +91,7 @@ import {
   type EmployerExportCopy,
 } from '@/lib/employerExport';
 import EmployerPlacementTabs, { type PlacementsLoad } from './components/EmployerPlacementTabs';
+import { homeCopy } from '@/lib/home-copy';
 
 const SECTOR_ICON: Record<string, string> = {
   construction: '🏗️', agriculture: '🌱', hospitality: '🍽️', manufacturing: '🏭', textile: '🧵', logistics: '🚚',
@@ -891,7 +892,7 @@ function EmployerPortalInner() {
         <PageHeader
           start={
           <>
-          <Link href="/" title="Ana sayfa" className="hover:opacity-90 flex items-center gap-3">
+          <Link href="/" title={homeCopy[currentLang].kvkk.home} className="flex items-center gap-3">
             <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto object-contain shrink-0" />
             <div className="border-l pl-3 border-slate-200">
               <div className="flex items-center gap-2 text-emerald-700 font-bold text-[11px] uppercase tracking-wider mb-0.5">

@@ -1228,7 +1228,7 @@ export default function CandidateDashboard() {
         <PageHeader
           variant="bar"
           start={
-            <Link href="/" title="Ana sayfa" className="inline-flex items-center gap-3 hover:opacity-90">
+            <Link href="/" title={homeCopy[currentLang].kvkk.home} className="inline-flex items-center gap-3">
               <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-10 w-auto object-contain shrink-0" />
               <span className="font-extrabold text-slate-800 text-sm tracking-wide">PANOVA PORTAL</span>
             </Link>
@@ -1367,7 +1367,6 @@ export default function CandidateDashboard() {
                 >
                   {loading ? '...' : t.loginBtn}
                 </button>
-                <p className="text-[11px] text-muted-foreground leading-snug">{t.loginDesc}</p>
               </form>
               <div className="mt-4"><OAuthButtons redirectPath="/candidate" orLabel={homeCopy[currentLang].oauthOr} googleLabel={homeCopy[currentLang].oauthGoogle} /></div></>
             ) : (
