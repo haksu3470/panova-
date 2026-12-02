@@ -38,6 +38,11 @@ begin
   order by (d.file_url like 'storage:%') desc
   limit 1;
 
+  -- Seçilmiş + onaylı belgeli aday yoksa: herhangi bir girişli işveren (yalnız "göremez" kontrolleri için)
+  if v_e is null then
+    select e.id, e.auth_user_id into v_e, v_e_uid from public.employers e where e.auth_user_id is not null limit 1;
+  end if;
+
   -- S'nin onaylı OLMAYAN dosyalı belgesi
   select d.id into v_na from public.candidate_documents d
   where d.candidate_id = v_s and d.status <> 'approved' and coalesce(trim(d.file_url), '') <> '' limit 1;
@@ -70,6 +75,9 @@ declare
   s text := pg_temp.v('s'); doc text := pg_temp.v('doc'); path text := pg_temp.v('path');
 begin
   if e is null then
+    perform pg_temp.rec('1', 'İşveren hesabı', null, 'girişli işveren yok');
+  else
+  if doc is null then
     perform pg_temp.rec('1', 'İşveren seçtiği adayın onaylı belgesini görür', null, 'seçilmiş + onaylı belgeli aday yok');
   else
     perform pg_temp.as_user(e);
@@ -97,6 +105,7 @@ begin
       and not exists (select 1 from public.candidate_documents x where x.id = d.id and x.status = 'approved');
     reset role;
     perform pg_temp.rec('4', 'Listede onaysız belge yok', n = 0, n || ' onaysız');
+  end if;
 
     if pg_temp.v('na') is null then
       perform pg_temp.rec('5', 'İşveren onaysız belgenin adresini alamaz', null, 'onaysız dosyalı belge yok');
