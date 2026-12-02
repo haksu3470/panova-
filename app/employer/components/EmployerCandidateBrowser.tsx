@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState, type ReactNode } from 'react';
-import { Check, Search } from 'lucide-react';
+import { Check, FileText, Search } from 'lucide-react';
 import CandidateYouTube from '@/components/candidate/CandidateYouTube';
 import { candidateProfessionLabel } from '@/lib/candidateLabels';
 import { localizeCatalogTitle } from '@/lib/professions';
@@ -74,6 +74,7 @@ export type EmployerCandidateBrowserLabels = {
   videoEmpty: string;
   videoWatch: string;
   videoOpen: string;
+  documents: string;
 };
 
 type Props = {
@@ -86,6 +87,8 @@ type Props = {
   onUnselect: (candidate: EmployerCandidate) => void;
   onReject: (candidate: EmployerCandidate) => void;
   onConfirm: (candidate: EmployerCandidate) => void;
+  /** Opens the selected candidate's approved documents. */
+  onDocuments: (candidate: EmployerCandidate) => void;
   /** True when this request already has as many selections as its headcount. */
   selectionBlocked?: (candidate: EmployerCandidate) => boolean;
   /** Match whose decision is being saved; its buttons are disabled meanwhile. */
@@ -121,6 +124,7 @@ export default function EmployerCandidateBrowser({
   onUnselect,
   onReject,
   onConfirm,
+  onDocuments,
   selectionBlocked,
   busyMatchId = null,
   renderExport,
@@ -134,6 +138,7 @@ export default function EmployerCandidateBrowser({
       onUnselect={onUnselect}
       onReject={onReject}
       onConfirm={onConfirm}
+      onDocuments={onDocuments}
       selectionBlocked={!!selectionBlocked?.(candidate)}
       busy={!!candidate.match_id && candidate.match_id === busyMatchId}
     />
@@ -432,6 +437,7 @@ function CandidateActions({
   onUnselect,
   onReject,
   onConfirm,
+  onDocuments,
   selectionBlocked,
   busy,
 }: {
@@ -442,6 +448,7 @@ function CandidateActions({
   onUnselect: (candidate: EmployerCandidate) => void;
   onReject: (candidate: EmployerCandidate) => void;
   onConfirm: (candidate: EmployerCandidate) => void;
+  onDocuments: (candidate: EmployerCandidate) => void;
   selectionBlocked: boolean;
   busy: boolean;
 }) {
@@ -495,6 +502,13 @@ function CandidateActions({
             <Check className="h-3.5 w-3.5" aria-hidden /> {labels.selected}
           </span>
           {staffNote}
+          <button
+            type="button"
+            onClick={() => onDocuments(candidate)}
+            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-slate-900 px-3 py-1.5 font-bold text-white hover:bg-slate-800"
+          >
+            <FileText className="h-3.5 w-3.5" aria-hidden /> {labels.documents}
+          </button>
           <button type="button" disabled={busy} onClick={() => onUnselect(candidate)} className={undoClass}>
             {labels.unselect}
           </button>

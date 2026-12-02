@@ -409,6 +409,11 @@ export interface Translation {
   docPreviewErrNotPdf?: string;
   docPreviewTooLarge?: string;
   docDownload?: string;
+  empDocsBtn?: string;
+  empDocsTitle?: string;
+  empDocsEmpty?: string;
+  empDocsPreview?: string;
+  empDocsLoadFailed?: string;
   docPreviewPdfFallback?: string;
   videoIntroductionTitle?: string;
   openDemandFilesBtn?: string;
@@ -1198,6 +1203,11 @@ export const translations: Record<Language, Translation> = {
     docPreviewErrNotPdf: 'Dosya geçerli bir PDF değil.',
     docPreviewTooLarge: 'Dosya 25 MB\'tan büyük, burada önizlenmiyor. Yeni sekmede açın veya indirin.',
     docDownload: 'İndir',
+    empDocsBtn: 'Belgeler',
+    empDocsTitle: 'Aday belgeleri',
+    empDocsEmpty: 'Bu aday için onaylı belge yok. Belgeler, personel onayladıktan sonra burada görünür.',
+    empDocsPreview: 'Görüntüle / Yazdır',
+    empDocsLoadFailed: 'Belgeler yüklenemedi',
     docPreviewPdfFallback: 'PDF burada gösterilemedi. Yeni sekmede açın veya indirin.',
     videoIntroductionTitle: 'Video tanıtımı',
     openDemandFilesBtn: 'Dosyaları Aç',
@@ -1974,6 +1984,11 @@ export const translations: Record<Language, Translation> = {
     docPreviewErrNotPdf: 'The file is not a valid PDF.',
     docPreviewTooLarge: 'The file is larger than 25 MB and is not previewed here. Open it in a new tab or download it.',
     docDownload: 'Download',
+    empDocsBtn: 'Documents',
+    empDocsTitle: 'Candidate documents',
+    empDocsEmpty: 'No approved documents for this candidate yet. Documents appear here once our staff approve them.',
+    empDocsPreview: 'View / Print',
+    empDocsLoadFailed: 'Documents could not be loaded',
     docPreviewPdfFallback: 'The PDF cannot be shown here. Open it in a new tab or download it.',
     videoIntroductionTitle: 'Video introduction',
     openDemandFilesBtn: 'Open Files',
@@ -2750,6 +2765,11 @@ export const translations: Record<Language, Translation> = {
     docPreviewErrNotPdf: 'Skedari nuk është PDF i vlefshëm.',
     docPreviewTooLarge: 'Skedari është më i madh se 25 MB dhe nuk shfaqet këtu. Hapeni në skedë të re ose shkarkojeni.',
     docDownload: 'Shkarko',
+    empDocsBtn: 'Dokumentet',
+    empDocsTitle: 'Dokumentet e kandidatit',
+    empDocsEmpty: "Ende nuk ka dokumente të miratuara për këtë kandidat. Ato shfaqen këtu pasi stafi t'i miratojë.",
+    empDocsPreview: 'Shiko / Printo',
+    empDocsLoadFailed: 'Dokumentet nuk u ngarkuan',
     docPreviewPdfFallback: 'PDF-ja nuk mund të shfaqet këtu. Hapeni në skedë të re ose shkarkojeni.',
     videoIntroductionTitle: 'Prezantimi me video',
     openDemandFilesBtn: 'Hap Skedarët',
@@ -3731,6 +3751,11 @@ export const translations: Record<Language, Translation> = {
     docPreviewErrNotPdf: 'الملف ليس ملف PDF صالحًا.',
     docPreviewTooLarge: 'حجم الملف أكبر من 25 ميغابايت ولا تتم معاينته هنا. افتحوه في علامة تبويب جديدة أو نزّلوه.',
     docDownload: 'تنزيل',
+    empDocsBtn: 'المستندات',
+    empDocsTitle: 'مستندات المرشح',
+    empDocsEmpty: 'لا توجد مستندات معتمدة لهذا المرشح بعد. تظهر هنا بعد اعتمادها من فريقنا.',
+    empDocsPreview: 'عرض / طباعة',
+    empDocsLoadFailed: 'تعذّر تحميل المستندات',
     docPreviewPdfFallback: 'تعذّر عرض ملف PDF هنا. افتحه في علامة تبويب جديدة أو نزّله.',
     videoIntroductionTitle: 'التعريف بالفيديو',
     openDemandFilesBtn: 'فتح الملفات',
@@ -4305,6 +4330,11 @@ export const translations: Record<Language, Translation> = {
     docPreviewErrNotPdf: 'Датотеката не е важечки PDF.',
     docPreviewTooLarge: 'Датотеката е поголема од 25 MB и не се прикажува тука. Отворете ја во нова картичка или преземете ја.',
     docDownload: 'Преземи',
+    empDocsBtn: 'Документи',
+    empDocsTitle: 'Документи на кандидатот',
+    empDocsEmpty: 'Сè уште нема одобрени документи за овој кандидат. Ќе се појават тука откако персоналот ќе ги одобри.',
+    empDocsPreview: 'Прегледај / Печати',
+    empDocsLoadFailed: 'Документите не можеа да се вчитаат',
     docPreviewPdfFallback: 'PDF-от не може да се прикаже тука. Отворете го во нова картичка или преземете го.',
     videoIntroductionTitle: 'Видео претставување',
     openDemandFilesBtn: 'Отвори досиеја',

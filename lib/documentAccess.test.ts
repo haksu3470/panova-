@@ -17,11 +17,14 @@ function last(pattern: RegExp): string {
   return all[all.length - 1][0];
 }
 
-test('storage: a file is read only by its own candidate or scoped staff, never an employer', () => {
+test('storage: own candidate, scoped staff, or an employer only through employer_can_read_candidate_file', () => {
   const select = last(/create policy candidate_files_select on storage\.objects[\s\S]*?\);\n/g);
   assert.match(select, /can_access_candidate_file\(name\)/);
   assert.match(select, /is_staff\(\) and public\.field_officer_owns_candidate_id/);
-  assert.equal(/employer/i.test(select), false, select);
+  assert.equal(select.replace(/public\.employer_can_read_candidate_file\(name\)/, '').match(/employer/i), null, select);
+  const file = last(/create or replace function public\.employer_can_read_candidate_file[\s\S]*?\$\$;/g);
+  assert.match(file, /d\.candidate_id = public\.candidate_file_owner\(p_name\)/);
+  assert.match(file, /public\.employer_can_read_document\(d\.id\)/);
   const fn = last(/create or replace function public\.can_access_candidate_file[\s\S]*?\$\$;/g);
   assert.match(fn, /candidate_file_owner\(p_name\) = public\.my_candidate_id\(\)/);
   assert.match(fn, /is_staff\(\)\s+and public\.staff_can_read_candidate/);
@@ -34,7 +37,25 @@ test('download address: log_document_access refuses anyone but the owner and sco
   // coalesce(..., false): for a non-candidate my_candidate_id() is null, and plpgsql skips an IF whose test is null.
   assert.match(fn, /if not coalesce\(\s+v_candidate = public\.my_candidate_id\(\)\s+or \(public\.is_staff\(\) and public\.staff_can_read_candidate\(v_candidate\)\),\s+false\s+\) then/);
   assert.match(fn, /raise exception 'forbidden'/);
-  assert.equal(/employer/i.test(fn), false);
+  // The only employer path is employer_can_read_document, and it is logged.
+  assert.match(fn, /v_employer := coalesce\(public\.employer_can_read_document\(p_document_id\), false\);\s+if not v_employer then\s+raise exception 'forbidden'/);
+  assert.match(fn, /'Belge işveren tarafından görüntülendi'/);
+});
+
+test('employer document rule: selected match on own request, approved file, candidate not archived', () => {
+  const fn = last(/create or replace function public\.employer_can_read_document[\s\S]*?\$\$;/g);
+  assert.match(fn, /public\.my_employer_id\(\) is not null/);
+  assert.match(fn, /r\.employer_id = public\.my_employer_id\(\)/);
+  assert.match(fn, /m\.presented_at is not null/);
+  assert.match(fn, /m\.employer_decision = 'selected'/);
+  assert.match(fn, /d\.status = 'approved'/);
+  assert.match(fn, /c\.archived_at is null/);
+  const list = last(/create or replace function public\.employer_candidate_documents[\s\S]*?\$\$;/g);
+  assert.match(list, /public\.employer_can_read_document\(d\.id\)/);
+  assert.equal(/notes|review_note/.test(list), false, list);
+  for (const f of ['employer_can_read_document(uuid)', 'employer_can_read_candidate_file(text)', 'employer_candidate_documents(uuid)']) {
+    assert.ok(sql.includes(`revoke all on function public.${f} from public, anon;`), f);
+  }
 });
 
 test('document rows: candidates write only their own; staff policies are scoped', () => {
