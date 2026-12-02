@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Noto_Sans_Arabic } from "next/font/google";
 import RecoveryRedirect from "@/components/auth/RecoveryRedirect";
-import { company } from "@/lib/company";
 import { SITE_ORIGIN } from "@/lib/siteUrl";
 import "./globals.css";
 
@@ -21,25 +20,27 @@ const arabic = Noto_Sans_Arabic({
   display: "swap",
 });
 
-const description = `Panova Group — Bangladeş, Türkiye ve Kuzey Makedonya. ${company.address}. İletişim: ${company.email}`;
+const title = "Panova Group — Yurt dışı istihdam, tarım ve hayvancılık";
+const description =
+  "Panova Group; Bangladeş, Türkiye ve Kuzey Makedonya ofisleriyle yurt dışındaki işverenlere personel bulur, belgeleri kontrol eder ve yerleştirmeyi yürütür. Tarım ve hayvancılık biriminde üretim ve ticaret yapar.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
   title: {
-    default: "Panova Group",
+    default: title,
     template: "%s | Panova Group",
   },
   description,
   openGraph: {
-    title: "Panova Group",
+    title,
     description,
     siteName: "Panova Group",
     type: "website",
     url: SITE_ORIGIN,
   },
   twitter: {
-    card: "summary",
-    title: "Panova Group",
+    card: "summary_large_image",
+    title,
     description,
   },
   icons: {

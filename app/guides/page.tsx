@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import GuidesScreen from '@/components/guides/GuidesScreen';
 
 export const metadata: Metadata = {
-  title: 'Guides',
+  title: 'Kılavuzlar',
 };
 
 export default function GuidesPage() {
