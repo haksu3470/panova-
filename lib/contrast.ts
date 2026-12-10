@@ -520,7 +520,8 @@ export function auditSource(file: string, source: string, palette: Palette): Con
     }
     if (source[i] !== '<') { i += 1; continue; }
     const prev = i > 0 ? source[i - 1] : '';
-    if (/[A-Za-z0-9_]/.test(prev)) { i += 1; continue; }
+    // Generic `Foo<T>` is skipped; `text</div>` is a closing tag right after text and must still pop.
+    if (/[A-Za-z0-9_]/.test(prev) && source[i + 1] !== '/') { i += 1; continue; }
     if (source.startsWith('</>', i)) {
       if (stack.length > 1) stack.pop();
       i += 3;

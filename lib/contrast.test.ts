@@ -103,3 +103,8 @@ test('UI source meets WCAG AA and the text scale', () => {
     findings.map((finding) => `${finding.file}:${finding.line} ${finding.message} [${finding.classes}]`).join('\n'),
   );
 });
+
+test('a closing tag right after text still ends its background', () => {
+  const source = '<div className="bg-slate-950">PANOVA</div><p className="text-slate-900">Tarım</p>';
+  assert.deepEqual(auditSource('fixture.tsx', source, palette), []);
+});

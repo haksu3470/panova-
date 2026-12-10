@@ -6,7 +6,7 @@ import type { Language } from '@/lib/dictionary';
 /**
  * Panova Group "holding şeridi": en üstte ince koyu şerit (tüm birimler, metin),
  * altında birimin kendi başlığı (logo + PANOVA + birim adı).
- * Hazır olmayan birimler soluk ve tıklanamaz ("yakında").
+ * Hazır olmayan birimler soluk ve tıklanamaz ("yakında"). Soluk renkler opaklık değil düz renk: koyu zeminde AA (4.5:1) sağlar.
  */
 export type GroupUnit = 'hr' | 'agri' | 'construction' | 'trade' | 'social';
 
@@ -39,7 +39,7 @@ export function GroupStrip({ active, lang }: { active: GroupUnit; lang: Language
         <ul className="flex h-8 items-center gap-4 overflow-x-auto whitespace-nowrap text-xs [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden">
           <li className="flex h-full shrink-0 items-center">
             {/* Kural (02.12): şeritteki PANOVA GROUP her sayfada ana sayfaya, birim logosu kendi birim sayfasına gider. */}
-            <Link href="/" title={l.home} className="font-bold tracking-[0.14em] opacity-75 transition hover:text-white hover:opacity-100">PANOVA GROUP</Link>
+            <Link href="/" title={l.home} className="font-bold tracking-[0.14em] text-[#96B372] transition hover:text-white">PANOVA GROUP</Link>
           </li>
           {UNITS.map(({ key, href }) => {
             const text = (
@@ -60,7 +60,7 @@ export function GroupStrip({ active, lang }: { active: GroupUnit; lang: Language
                 {href ? (
                   <Link href={href} className="flex h-full items-center border-b-2 border-transparent transition hover:text-white">{text}</Link>
                 ) : (
-                  <span aria-disabled="true" title={`${l[key]} · ${l.soon}`} className="cursor-default opacity-50">{text}</span>
+                  <span aria-disabled="true" title={`${l[key]} · ${l.soon}`} className="cursor-default text-[#83A062]">{text}</span>
                 )}
               </li>
             );
@@ -75,11 +75,11 @@ export function GroupStrip({ active, lang }: { active: GroupUnit; lang: Language
 export function GroupBrand({ active, lang }: { active: GroupUnit; lang: Language }) {
   const l = labelsFor(lang);
   return (
-    <Link href={UNITS.find((u) => u.key === active)?.href ?? '/'} title={l[active]} className="flex min-w-0 items-center gap-2 hover:opacity-90 sm:gap-3">
+    <Link href={UNITS.find((u) => u.key === active)?.href ?? '/'} title={l[active]} className="group flex min-w-0 items-center gap-2 sm:gap-3">
       <img src="/logo.png" alt="PANOVA" width={1051} height={725} className="h-9 w-auto shrink-0 object-contain sm:h-12" />
       <span className="min-w-0 leading-tight">
         <span className="block text-base font-extrabold tracking-tight text-slate-900 sm:text-xl">PANOVA</span>
-        <span className="block text-[11px] font-semibold text-emerald-700 sm:truncate sm:text-xs">{l[active]}</span>
+        <span className="block text-[11px] font-semibold text-emerald-700 group-hover:underline sm:truncate sm:text-xs">{l[active]}</span>
       </span>
     </Link>
   );
