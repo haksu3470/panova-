@@ -31,11 +31,21 @@ const CARD_HOVER = 'transition duration-200 hover:-translate-y-1 hover:shadow-lg
 const revealDelay = (index: number) => ({ '--reveal-delay': `${index * 90}ms` }) as CSSProperties;
 
 function SectionTitle({ eyebrow, title, desc, dark = false }: { eyebrow: string; title: string; desc?: string; dark?: boolean }) {
+  // Koyu sürüm kendi koyu zeminini taşır (bölümle aynı renk): kontrast denetimi metni doğru zeminde ölçer.
+  if (dark) {
+    return (
+      <div className="mx-auto mb-10 max-w-2xl bg-slate-900 text-center sm:mb-14">
+        <span className="text-xs font-bold uppercase tracking-widest text-emerald-200">{eyebrow}</span>
+        <h2 className="mt-2 text-2xl font-black tracking-tight text-on-dark sm:text-4xl">{title}</h2>
+        {desc ? <p className="mt-3 text-sm leading-relaxed text-on-dark-muted sm:text-base">{desc}</p> : null}
+      </div>
+    );
+  }
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-14">
-      <span className={`text-xs font-bold uppercase tracking-widest ${dark ? 'text-emerald-200' : 'text-brand'}`}>{eyebrow}</span>
-      <h2 className={`mt-2 text-2xl font-black tracking-tight sm:text-4xl ${dark ? 'text-on-dark' : 'text-slate-900'}`}>{title}</h2>
-      {desc ? <p className={`mt-3 text-sm leading-relaxed sm:text-base ${dark ? 'text-on-dark-muted' : 'text-slate-600'}`}>{desc}</p> : null}
+      <span className="text-xs font-bold uppercase tracking-widest text-brand">{eyebrow}</span>
+      <h2 className="mt-2 text-2xl font-black tracking-tight text-slate-900 sm:text-4xl">{title}</h2>
+      {desc ? <p className="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">{desc}</p> : null}
     </div>
   );
 }
@@ -44,7 +54,8 @@ function Photo({ name, caption, className = '' }: { name: string; caption: strin
   return (
     <figure className={`group relative overflow-hidden rounded-2xl bg-slate-200 ${className}`}>
       <img src={IMG(name)} alt={caption} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
-      <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-4 pb-3 pt-10 text-xs font-bold text-white sm:text-sm">
+      {/* Düz yarı saydam şerit: açık renkli fotoğrafta da beyaz yazı AA (4.5:1) kalır; geçişli gölge üst kısmında yetmiyordu. */}
+      <figcaption className="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-2.5 text-xs font-bold text-white sm:text-sm">
         {caption}
       </figcaption>
     </figure>
@@ -321,7 +332,6 @@ export default function TarimView() {
             const Icon = MODEL_ICONS[i];
             return (
               <div key={card.title} style={revealDelay(i)} className={`home-reveal relative rounded-2xl border border-slate-200 bg-white p-6 hover:border-emerald-200 ${CARD_HOVER}`}>
-                <span aria-hidden className="absolute right-5 top-4 text-4xl font-black text-slate-100">{i + 1}</span>
                 <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50"><Icon aria-hidden className="h-6 w-6 text-brand" /></div>
                 <h3 className="text-lg font-extrabold">{card.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{card.text}</p>
@@ -439,7 +449,7 @@ export default function TarimView() {
                 <button
                   type="submit"
                   disabled={state === 'sending'}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-solid py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-brand disabled:opacity-60 sm:col-span-2"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-solid py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-brand disabled:bg-disabled disabled:text-on-dark sm:col-span-2"
                 >
                   <Send aria-hidden className="h-4 w-4" /> {state === 'sending' ? k.submitting : k.submit}
                 </button>
