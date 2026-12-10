@@ -289,22 +289,22 @@ const VISIBILITY: [PortalViewer, string[], string[]][] = [
   [
     { kind: 'staff', upperManagement: false, roleId: 'source_country' },
     ['source_country'],
-    ['staff-login', 'dossier-review', 'matching-offers', 'request-to-offer', 'document-request'],
+    ['staff-login', 'staff-mfa', 'dossier-review', 'matching-offers', 'request-to-offer', 'document-request'],
   ],
   [
     { kind: 'staff', upperManagement: false, roleId: 'target_country' },
     ['target_country'],
-    ['staff-login', 'dossier-review', 'matching-offers', 'request-to-offer', 'document-request'],
+    ['staff-login', 'staff-mfa', 'dossier-review', 'matching-offers', 'request-to-offer', 'document-request'],
   ],
   [
     { kind: 'staff', upperManagement: false, roleId: 'field_officer' },
     ['field_officer'],
-    ['staff-login', 'dossier-review', 'document-request'],
+    ['staff-login', 'staff-mfa', 'dossier-review', 'document-request'],
   ],
-  [{ kind: 'staff', upperManagement: false, roleId: 'finance' }, ['finance'], ['staff-login']],
-  [{ kind: 'staff', upperManagement: false, roleId: 'limited' }, ['limited'], ['staff-login']],
-  [{ kind: 'staff', upperManagement: false, roleId: 'staff' }, [], ['staff-login']],
-  [{ kind: 'staff', upperManagement: false, roleId: 'employer' }, [], ['staff-login']],
+  [{ kind: 'staff', upperManagement: false, roleId: 'finance' }, ['finance'], ['staff-login', 'staff-mfa']],
+  [{ kind: 'staff', upperManagement: false, roleId: 'limited' }, ['limited'], ['staff-login', 'staff-mfa']],
+  [{ kind: 'staff', upperManagement: false, roleId: 'staff' }, [], ['staff-login', 'staff-mfa']],
+  [{ kind: 'staff', upperManagement: false, roleId: 'employer' }, [], ['staff-login', 'staff-mfa']],
   [employer, ['employer'], ['employer-request', 'employer-browse']],
   [candidate, ['candidate'], ['candidate-register']],
   [unlinked, [], []],
@@ -338,7 +338,7 @@ test('staff how-to needs follow the real portal tabs and file routes', () => {
     assert.equal(ids.includes('staff-invite'), false, role.id);
   }
   for (const guide of GUIDE_CATALOG) {
-    if (guide.audiences.includes('staff') && guide.id !== 'staff-login') assert.ok(guide.staffNeeds, `${guide.id} names a need`);
+    if (guide.audiences.includes('staff') && !['staff-login', 'staff-mfa'].includes(guide.id)) assert.ok(guide.staffNeeds, `${guide.id} names a need`);
     // only staff-perspective how-tos are open to staff below upper management
     if (guide.perspective !== 'staff') assert.equal(guide.audiences.includes('staff'), false, guide.id);
   }
@@ -360,6 +360,7 @@ test('perspective: each how-to is tagged with whose screen it walks through', ()
   const perspectives = Object.fromEntries(GUIDE_CATALOG.map((guide) => [guide.id, guide.perspective]));
   assert.deepEqual(perspectives, {
     'staff-login': 'staff',
+    'staff-mfa': 'staff',
     'staff-invite': 'staff',
     'dossier-review': 'staff',
     'matching-offers': 'staff',
