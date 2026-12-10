@@ -236,6 +236,7 @@ export const ROLE_CATALOG: RoleDef[] = [
 
 export const GUIDE_CATALOG: GuideDef[] = [
   { id: 'staff-login', perspective: 'staff', audiences: ['staff'] },
+  { id: 'staff-mfa', perspective: 'staff', audiences: ['staff'] },
   { id: 'staff-invite', perspective: 'staff', audiences: ['upper_management'] },
   { id: 'dossier-review', perspective: 'staff', audiences: ['staff'], staffNeeds: 'candidates' },
   { id: 'matching-offers', perspective: 'staff', audiences: ['staff'], staffNeeds: 'requests' },
@@ -382,6 +383,7 @@ export function guideVisible(guide: GuideDef, viewer: PortalViewer): boolean {
 /** Path fragment each how-to must keep, in every locale, so the steps stay tied to the app. */
 export const GUIDE_ROUTES: Record<string, string> = {
   'staff-login': '/portal',
+  'staff-mfa': '/portal',
   'staff-invite': '/portal',
   'dossier-review': '/portal/candidates/',
   'matching-offers': '/portal/requests/',

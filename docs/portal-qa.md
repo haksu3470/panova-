@@ -27,7 +27,7 @@ Staff dossier: `/portal/candidates/[id]`. Demand file: `/portal/requests/[id]`. 
 
 `/admin` and `/supplier` exist and are staff-gated. Nothing in the portal navigation links to them. See the gap analysis before treating them as product flows.
 
-In-app how-to ids (`GUIDE_CATALOG` in `lib/guides-model.ts`): `staff-login`, `staff-invite`, `dossier-review`, `matching-offers`, `request-to-offer`, `document-request`, `employer-request`, `employer-browse`, `candidate-register`. Every how-to has an example box (heading `exampleLabel`) built on the demo records (S24). `request-to-offer` and `document-request` are staff only. Until they are translated, en / sq / ar / mk show the Turkish text of the keys listed in `docs/guides-translation-todo.md`.
+In-app how-to ids (`GUIDE_CATALOG` in `lib/guides-model.ts`): `staff-login`, `staff-mfa`, `staff-invite`, `dossier-review`, `matching-offers`, `request-to-offer`, `document-request`, `employer-request`, `employer-browse`, `candidate-register`. Every how-to has an example box (heading `exampleLabel`) built on the demo records (S24). `request-to-offer` and `document-request` are staff only. Until they are translated, en / sq / ar / mk show the Turkish text of the keys listed in `docs/guides-translation-todo.md`.
 
 ---
 
@@ -271,12 +271,12 @@ Automated: `lib/youtube.test.ts`.
 
    | Session | Role cards | How-tos |
    | --- | --- | --- |
-   | upper_management | all 8 | all 9 (employer and candidate how-tos included) |
-   | source_country | Kaynak ülke only | staff-login, dossier-review, matching-offers, request-to-offer, document-request |
-   | target_country | Hedef ülke only | staff-login, dossier-review, matching-offers, request-to-offer, document-request |
-   | field_officer | Saha görevlisi only | staff-login, dossier-review, document-request |
-   | finance, limited | their own card only | staff-login |
-   | unknown `role_level` | none, amber note "personel rolü tanınmadı" | staff-login |
+   | upper_management | all 8 | all 10 (employer and candidate how-tos included) |
+   | source_country | Kaynak ülke only | staff-login, staff-mfa, dossier-review, matching-offers, request-to-offer, document-request |
+   | target_country | Hedef ülke only | staff-login, staff-mfa, dossier-review, matching-offers, request-to-offer, document-request |
+   | field_officer | Saha görevlisi only | staff-login, staff-mfa, dossier-review, document-request |
+   | finance, limited | their own card only | staff-login, staff-mfa |
+   | unknown `role_level` | none, amber note "personel rolü tanınmadı" | staff-login, staff-mfa |
    | employer | İşveren | employer-request, employer-browse |
    | candidate | Aday | candidate-register |
 

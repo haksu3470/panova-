@@ -9,6 +9,7 @@ function source(relative: string): string {
 
 const HOW_TOS = [
   'staff-login',
+  'staff-mfa',
   'staff-invite',
   'dossier-review',
   'matching-offers',
