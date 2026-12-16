@@ -693,7 +693,7 @@ These are not gaps; they are here so a later pass does not re-file them:
 
 ## S14. Cross-portal control / Çapraz portal kontrolü
 
-Walk every signed-in portal once. For each row: do the action, then check the expected result in the language you have selected (TR, EN, SQ, AR, MK). Arabic keeps `dir="rtl"`. Do not run `supabase/scripts/delete_demo_records.sql` on production until the preview counts are reviewed; that script ends in `ROLLBACK`.
+Walk every signed-in portal once. For each row: do the action, then check the expected result in the language you have selected (TR, EN, SQ, AR, MK). Arabic keeps `dir="rtl"`. Demo cleanup before launch: `supabase/scripts/launch_cleanup_readonly.sql` (read-only preview), then `supabase/scripts/launch_demo_cleanup.sql`, `supabase/verification/launch_demo_cleanup_verify.sql`, rollback `supabase/rollback/launch_demo_cleanup_rollback.sql`.
 
 ### Candidate (`/candidate`)
 
@@ -747,7 +747,7 @@ Sign in once as each role. Tabs come from `tabsForStaffRole`.
 | Offer panel currency | A new offer stores `offer_terms.currency`. The candidate card shows that code. |
 | Staff invite, tasks, audit, support | Invite stays upper management only. Tasks still filter by role. Audit and support list their rows. |
 
-Apply after review, not before: `supabase/migrations/20261109154616_phase2_offers_and_deletes.sql`. It lets a candidate update only a pending offer’s status, lets the employer read their offers, and limits delete to upper management. Demo cleanup SQL, also not applied: `supabase/scripts/delete_demo_records.sql`.
+Apply after review, not before: `supabase/migrations/20261109154616_phase2_offers_and_deletes.sql`. It lets a candidate update only a pending offer’s status, lets the employer read their offers, and limits delete to upper management. Demo cleanup SQL: `supabase/scripts/launch_demo_cleanup.sql`.
 
 ## Employer login invitation
 
