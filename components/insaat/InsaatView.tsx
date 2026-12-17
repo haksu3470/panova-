@@ -181,6 +181,11 @@ export default function InsaatView() {
             <ProjectText p={c.projects.somali} />
             <Photo dir="insaat" name="somali-hastane-deniz" caption={cap['somali-hastane-deniz']} className="aspect-[4/3]" />
           </article>
+          <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 lg:grid-cols-4">
+            {INSAAT_PHOTOS.somaliGallery.map((name) => (
+              <Photo key={name} dir="insaat" name={name} caption={cap[name]} />
+            ))}
+          </div>
 
           {/* Florya: önce / sonra */}
           <article className="grid gap-8 lg:grid-cols-2 lg:items-center">
