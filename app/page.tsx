@@ -20,7 +20,7 @@ import { releaseCopy } from '@/lib/release-copy';
 const GROUP_UNITS: { key: 'hr' | 'agriculture' | 'construction' | 'trade' | 'social'; href: string | null; Icon: LucideIcon }[] = [
   { key: 'hr', href: '/', Icon: Users },
   { key: 'agriculture', href: '/tarim', Icon: Sprout },
-  { key: 'construction', href: null, Icon: HardHat },
+  { key: 'construction', href: '/insaat', Icon: HardHat },
   { key: 'trade', href: null, Icon: Globe2 },
   { key: 'social', href: null, Icon: HeartHandshake },
 ];

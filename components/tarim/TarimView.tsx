@@ -30,7 +30,7 @@ const BANGLADESH = ['bangladesh-egitim', 'bangladesh-sera-fide', 'bangladesh-eki
 const CARD_HOVER = 'transition duration-200 hover:-translate-y-1 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0';
 const revealDelay = (index: number) => ({ '--reveal-delay': `${index * 90}ms` }) as CSSProperties;
 
-function SectionTitle({ eyebrow, title, desc, dark = false }: { eyebrow: string; title: string; desc?: string; dark?: boolean }) {
+export function SectionTitle({ eyebrow, title, desc, dark = false }: { eyebrow: string; title: string; desc?: string; dark?: boolean }) {
   // Koyu sürüm kendi koyu zeminini taşır (bölümle aynı renk): kontrast denetimi metni doğru zeminde ölçer.
   if (dark) {
     return (
@@ -50,10 +50,10 @@ function SectionTitle({ eyebrow, title, desc, dark = false }: { eyebrow: string;
   );
 }
 
-function Photo({ name, caption, className = '' }: { name: string; caption: string; className?: string }) {
+export function Photo({ name, caption, className = '', dir = 'tarim' }: { name: string; caption: string; className?: string; dir?: string }) {
   return (
     <figure className={`group relative overflow-hidden rounded-2xl bg-slate-200 ${className}`}>
-      <img src={IMG(name)} alt={caption} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
+      <img src={`/${dir}/${name}.jpg`} alt={caption} loading="lazy" className="h-full w-full object-cover transition duration-500 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100" />
       {/* Düz yarı saydam şerit: açık renkli fotoğrafta da beyaz yazı AA (4.5:1) kalır; geçişli gölge üst kısmında yetmiyordu. */}
       <figcaption className="absolute inset-x-0 bottom-0 bg-black/60 px-4 py-2.5 text-xs font-bold text-white sm:text-sm">
         {caption}
