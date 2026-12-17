@@ -13,7 +13,7 @@ export type GroupUnit = 'hr' | 'agri' | 'construction' | 'trade' | 'social';
 const UNITS: { key: GroupUnit; href: string | null }[] = [
   { key: 'hr', href: '/' },
   { key: 'agri', href: '/tarim' },
-  { key: 'construction', href: null },
+  { key: 'construction', href: '/insaat' },
   { key: 'trade', href: null },
   { key: 'social', href: null },
 ];
