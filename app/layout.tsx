@@ -20,9 +20,9 @@ const arabic = Noto_Sans_Arabic({
   display: "swap",
 });
 
-const title = "Panova Group — Yurt dışı istihdam, tarım ve hayvancılık";
+const title = "Panova Group — İnsan kaynakları, tarım, inşaat, ticaret ve sosyal projeler";
 const description =
-  "Panova Group; Bangladeş, Türkiye ve Kuzey Makedonya ofisleriyle yurt dışındaki işverenlere personel bulur, belgeleri kontrol eder ve yerleştirmeyi yürütür. Tarım ve hayvancılık biriminde üretim ve ticaret yapar.";
+  "Panova Group; Bangladeş, Türkiye ve Kuzey Makedonya ofisleriyle insan kaynakları (yurt dışı istihdam), tarım ve hayvancılık, inşaat, ticaret (Trade) ve sosyal projeler alanlarında çalışır.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_ORIGIN),
