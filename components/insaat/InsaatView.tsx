@@ -212,10 +212,17 @@ export default function InsaatView() {
             <div className="lg:order-2">
               <ProjectText p={c.projects.sivas} />
             </div>
-            <Photo dir="insaat" name="sivas-celik-cati" caption={cap['sivas-celik-cati']} className="aspect-[4/3]" />
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
+              {([['sivas-saha', c.projects.sivas.before], ['sivas-sonra', c.projects.sivas.after]] as const).map(([name, tag]) => (
+                <div key={name} className="relative">
+                  <Photo dir="insaat" name={name} caption={cap[name]} className="aspect-[4/3]" />
+                  <span className="absolute left-2 top-2 rounded-full bg-slate-900 px-2.5 py-1 text-xs font-bold text-white">{tag}</span>
+                </div>
+              ))}
+            </div>
           </article>
-          <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 lg:grid-cols-3">
-            {INSAAT_PHOTOS.sivas.filter((n) => n !== 'sivas-celik-cati').map((name) => (
+          <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 lg:grid-cols-4">
+            {INSAAT_PHOTOS.sivas.map((name) => (
               <Photo key={name} dir="insaat" name={name} caption={cap[name]} />
             ))}
           </div>
