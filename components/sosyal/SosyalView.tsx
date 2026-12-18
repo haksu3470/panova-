@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, type CSSProperties } from 'react';
-import { ArrowRight, HeartHandshake, Home, HandHeart, Sprout, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, HeartHandshake, Home, HandHeart, Sprout, CheckCircle2, Briefcase, GraduationCap } from 'lucide-react';
 import { SiteFooter } from '@/components/home/HomeSections';
 import { useHomeMotion } from '@/components/home/HomeMotion';
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
@@ -10,7 +10,8 @@ import { SectionTitle } from '@/components/tarim/TarimView';
 import { sosyalCopy } from '@/lib/sosyal-copy';
 import { useSiteLanguage } from '@/lib/site-language';
 
-const AREA_ICONS = [Home, HandHeart, Sprout];
+const AREA_ICONS = [Home, HandHeart];
+const PROJECT_ICONS = [Sprout, Briefcase, GraduationCap];
 const revealDelay = (index: number) => ({ '--reveal-delay': `${index * 90}ms` }) as CSSProperties;
 
 export default function SosyalView() {
@@ -55,7 +56,7 @@ export default function SosyalView() {
 
       <section id="alanlar" className="scroll-mt-28 bg-slate-50 px-4 py-16 sm:scroll-mt-32 sm:px-6 sm:py-24 lg:px-8">
         <SectionTitle eyebrow={c.areas.eyebrow} title={c.areas.title} />
-        <div className="mx-auto grid max-w-7xl gap-4 sm:gap-6 md:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl gap-4 sm:gap-6 md:grid-cols-2">
           {c.areas.items.map((s, i) => {
             const Icon = AREA_ICONS[i];
             return (
@@ -64,6 +65,22 @@ export default function SosyalView() {
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50"><Icon aria-hidden className="h-6 w-6 text-brand" /></span>
                   {i === 0 && <span className="rounded-full bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800">{c.areas.ongoing}</span>}
                 </div>
+                <h3 className="text-lg font-extrabold">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+
+      <section className="bg-white px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+        <SectionTitle eyebrow={c.projects.eyebrow} title={c.projects.title} desc={c.projects.lead} />
+        <div className="mx-auto grid max-w-7xl gap-4 sm:gap-6 md:grid-cols-3">
+          {c.projects.items.map((s, i) => {
+            const Icon = PROJECT_ICONS[i];
+            return (
+              <div key={s.title} style={revealDelay(i)} className="home-reveal rounded-2xl border border-slate-200 bg-slate-50 p-6">
+                <span className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50"><Icon aria-hidden className="h-6 w-6 text-brand" /></span>
                 <h3 className="text-lg font-extrabold">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{s.text}</p>
               </div>

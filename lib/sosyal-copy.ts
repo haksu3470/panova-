@@ -3,7 +3,7 @@ import type { Language } from './dictionary';
 /**
  * /sosyal-projeler (Panova Sosyal Projeler) sayfa metinleri (tek yer).
  * Diller: TR, EN, MK. Arnavutça ve Arapça şimdilik İngilizce metni gösterir.
- * Kaynak: kullanıcı (18.12): ana hedef yetimler ve yaşam koşulları zor olanlara yardım; Somali'de desteği süren yetimhane var (ayrıntılar sonra gelecek).
+ * Kaynak: kullanıcı (18.12) + 5.12 taslağındaki 3 proje ve 2 hedef ("teke düşmesin"). Ana hedef yetimler ve yaşam koşulları zor olanlara yardım; Somali'de desteği süren yetimhane var (ayrıntılar sonra gelecek).
  * Kurum adı, yer, rakam ve çocuk fotoğrafı bilerek yok (kullanıcı vermedi, çocukların mahremiyeti).
  * Makedonca metin Claude çevirisidir — yayından önce anadili Makedonca biri kontrol etmeli.
  */
@@ -15,6 +15,7 @@ export type SosyalCopy = {
   hero: { eyebrow: string; title: string; lead: string; cta: string };
   approach: { eyebrow: string; title: string; text: string };
   areas: { eyebrow: string; title: string; ongoing: string; items: Item[] };
+  projects: { eyebrow: string; title: string; lead: string; items: Item[] };
   goals: { eyebrow: string; title: string; items: string[] };
 };
 
@@ -39,7 +40,16 @@ const tr: SosyalCopy = {
     items: [
       { title: 'Yetimhanelere düzenli destek', text: 'Somali\'de desteğimiz süren bir yetimhane var; yetimhanelerin ihtiyaçlarına düzenli olarak katkı sağlıyoruz.' },
       { title: 'Zor şartlarda yaşayan ailelere yardım', text: 'Yaşam koşulları zor olan aile ve bireylerin temel ihtiyaçlarına destek oluyoruz.' },
-      { title: 'Kendini çeviren projeler', text: 'Tarım tecrübemizle, yardımın kalıcı olması için üretime ve geçime katkı sağlayan projeler geliştiriyoruz.' },
+    ],
+  },
+  projects: {
+    eyebrow: 'Diğer projelerimiz',
+    title: 'Yardımı kalıcı kılan projeler',
+    lead: 'Yardımın yanında, insanların kendi ayakları üzerinde durmasına katkı sağlayan çalışmalar.',
+    items: [
+      { title: 'Kırsal kalkınma ve modern tarım desteği', text: 'Yerel üreticilerle su tasarruflu sulama, toprak analizi ve verimli üretim teknikleri üzerine saha bilgisi paylaşıyoruz.' },
+      { title: 'Mesleki yeterlilik ve işgücü uyumu', text: 'Yurt dışında çalışacak adaylara becerilerini belgelendirme, iş güvenliği ve çalışma kültürüne uyum konusunda rehberlik ediyoruz.' },
+      { title: 'Eğitim ve gençlik iş birlikleri', text: 'Okullar ve eğitim kurumlarıyla çocukların ve gençlerin gelişimine katkı sağlayan dayanışma çalışmaları yürütüyoruz.' },
     ],
   },
   goals: {
@@ -49,6 +59,8 @@ const tr: SosyalCopy = {
       'Desteğimiz süren yetimhanelerle iş birliğini sürdürmek ve güçlendirmek.',
       'Yaşam koşulları zor olan daha çok aileye ulaşmak.',
       'Desteklediğimiz yetimhanelerin sayısını artırmak ve kapasitelerini genişletmek.',
+      'Yerel çiftçilerle bilgi paylaşımını artırarak sürdürülebilir tarımı yaygınlaştırmak.',
+      'Adayların haklarını koruyan, şeffaf ve güvenli istihdamı örnek bir modele dönüştürmek.',
     ],
   },
 };
@@ -74,7 +86,16 @@ const en: SosyalCopy = {
     items: [
       { title: 'Regular support for orphanages', text: 'We support an orphanage in Somalia on an ongoing basis and contribute regularly to the needs of the orphanages we help.' },
       { title: 'Help for families in hardship', text: 'We support the basic needs of families and individuals living in difficult conditions.' },
-      { title: 'Self-sustaining projects', text: 'With our farming experience, we develop projects that support production and livelihoods so that help lasts.' },
+    ],
+  },
+  projects: {
+    eyebrow: 'Our other projects',
+    title: 'Projects that make help last',
+    lead: 'Alongside aid, work that helps people stand on their own feet.',
+    items: [
+      { title: 'Rural development and modern farming', text: 'We share field knowledge with local growers on water-saving irrigation, soil analysis and efficient production.' },
+      { title: 'Vocational skills and workforce integration', text: 'We guide candidates preparing to work abroad in certifying their skills and adapting to workplace safety and work culture.' },
+      { title: 'Education and youth partnerships', text: 'We work with schools and educational institutions on solidarity initiatives that support children and young people.' },
     ],
   },
   goals: {
@@ -84,6 +105,8 @@ const en: SosyalCopy = {
       'Continue and strengthen our work with the orphanages we support.',
       'Reach more families living in difficult conditions.',
       'Increase the number of orphanages we support and expand their capacity.',
+      'Spread sustainable farming by sharing more knowledge with local farmers.',
+      'Make transparent, safe and rights-based employment a model in our sector.',
     ],
   },
 };
@@ -109,7 +132,16 @@ const mk: SosyalCopy = {
     items: [
       { title: 'Редовна поддршка за домови за сираци', text: 'Постојано поддржуваме дом за сираци во Сомалија и редовно придонесуваме за потребите на домовите за сираци.' },
       { title: 'Помош за семејства во тешки услови', text: 'Ги поддржуваме основните потреби на семејства и поединци што живеат во тешки услови.' },
-      { title: 'Самоодржливи проекти', text: 'Со нашето земјоделско искуство развиваме проекти што придонесуваат за производство и егзистенција, за помошта да биде трајна.' },
+    ],
+  },
+  projects: {
+    eyebrow: 'Наши други проекти',
+    title: 'Проекти што ја прават помошта трајна',
+    lead: 'Покрај помошта, активности што им помагаат на луѓето да застанат на свои нозе.',
+    items: [
+      { title: 'Рурален развој и современо земјоделство', text: 'Со локалните производители споделуваме теренско знаење за наводнување што штеди вода, анализа на почва и ефикасно производство.' },
+      { title: 'Стручни вештини и работна интеграција', text: 'Ги советуваме кандидатите за работа во странство при сертифицирање на вештините и прилагодување кон безбедноста и културата на работа.' },
+      { title: 'Партнерства за образование и млади', text: 'Со училишта и образовни институции спроведуваме иницијативи за солидарност што го поддржуваат развојот на децата и младите.' },
     ],
   },
   goals: {
@@ -119,6 +151,8 @@ const mk: SosyalCopy = {
       'Да ја продолжиме и зајакнеме соработката со домовите за сираци што ги поддржуваме.',
       'Да стигнеме до повеќе семејства што живеат во тешки услови.',
       'Да го зголемиме бројот на домовите за сираци што ги поддржуваме и да го прошириме нивниот капацитет.',
+      'Да го прошириме одржливото земјоделство преку поголема размена на знаење со локалните земјоделци.',
+      'Транспарентното, безбедно вработување што ги штити правата на кандидатите да стане пример во секторот.',
     ],
   },
 };
