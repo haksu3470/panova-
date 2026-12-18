@@ -4,10 +4,13 @@ import type { Language } from './dictionary';
  * /sosyal-projeler (Panova Sosyal Projeler) sayfa metinleri (tek yer).
  * Diller: TR, EN, MK. Arnavutça ve Arapça şimdilik İngilizce metni gösterir.
  * Kaynak: kullanıcı (18.12) + 5.12 taslağındaki 3 proje ve 2 hedef ("teke düşmesin"). Ana hedef yetimler ve yaşam koşulları zor olanlara yardım; Somali'de desteği süren yetimhane var (ayrıntılar sonra gelecek).
- * Kurum adı, yer, rakam ve çocuk fotoğrafı bilerek yok (kullanıcı vermedi, çocukların mahremiyeti).
+ * Kurum adı, yer ve rakam bilerek yok. Galeri (#282, 18.12): yalnız geniş/kalabalık kareler; tek çocuğa yakın çekim ve ev videosu kullanılmadı.
  * Makedonca metin Claude çevirisidir — yayından önce anadili Makedonca biri kontrol etmeli.
  */
 type Item = { title: string; text: string };
+
+export const SOSYAL_PHOTOS = ['yetimhane-karsilama', 'yetimhane-yemek', 'yetimler-bulusma', 'yetimhane-hos-geldiniz', 'yetimhane-yemek-masa', 'kamp-zor-kosullar'] as const;
+type SosyalPhoto = (typeof SOSYAL_PHOTOS)[number];
 
 export type SosyalCopy = {
   metaTitle: string;
@@ -15,6 +18,7 @@ export type SosyalCopy = {
   hero: { eyebrow: string; title: string; lead: string; cta: string };
   approach: { eyebrow: string; title: string; text: string };
   areas: { eyebrow: string; title: string; ongoing: string; items: Item[] };
+  gallery: { title: string; captions: Record<SosyalPhoto, string> };
   projects: { eyebrow: string; title: string; lead: string; items: Item[] };
   goals: { eyebrow: string; title: string; items: string[] };
 };
@@ -41,6 +45,17 @@ const tr: SosyalCopy = {
       { title: 'Yetimhanelere düzenli destek', text: 'Somali\'de desteğimiz süren bir yetimhane var; yetimhanelerin ihtiyaçlarına düzenli olarak katkı sağlıyoruz.' },
       { title: 'Zor şartlarda yaşayan ailelere yardım', text: 'Yaşam koşulları zor olan aile ve bireylerin temel ihtiyaçlarına destek oluyoruz.' },
     ],
+  },
+  gallery: {
+    title: 'Sahadan kareler',
+    captions: {
+      'yetimhane-karsilama': 'Yetimhane ziyaretinde çocukların karşılaması',
+      'yetimhane-yemek': 'Yetimhanede birlikte yemek',
+      'yetimler-bulusma': 'Çocuklarla buluşma',
+      'yetimhane-hos-geldiniz': 'Desteklediğimiz yetimhanede "Hoş geldiniz"',
+      'yetimhane-yemek-masa': 'Yemek dağıtımı',
+      'kamp-zor-kosullar': 'Zor koşullarda yaşayan ailelerin kampı',
+    },
   },
   projects: {
     eyebrow: 'Diğer projelerimiz',
@@ -88,6 +103,17 @@ const en: SosyalCopy = {
       { title: 'Help for families in hardship', text: 'We support the basic needs of families and individuals living in difficult conditions.' },
     ],
   },
+  gallery: {
+    title: 'From the field',
+    captions: {
+      'yetimhane-karsilama': 'Children welcoming us at the orphanage',
+      'yetimhane-yemek': 'A shared meal at the orphanage',
+      'yetimler-bulusma': 'Meeting the children',
+      'yetimhane-hos-geldiniz': '"Welcome" at an orphanage we support',
+      'yetimhane-yemek-masa': 'Meal distribution',
+      'kamp-zor-kosullar': 'A camp of families living in hardship',
+    },
+  },
   projects: {
     eyebrow: 'Our other projects',
     title: 'Projects that make help last',
@@ -133,6 +159,17 @@ const mk: SosyalCopy = {
       { title: 'Редовна поддршка за домови за сираци', text: 'Постојано поддржуваме дом за сираци во Сомалија и редовно придонесуваме за потребите на домовите за сираци.' },
       { title: 'Помош за семејства во тешки услови', text: 'Ги поддржуваме основните потреби на семејства и поединци што живеат во тешки услови.' },
     ],
+  },
+  gallery: {
+    title: 'Од теренот',
+    captions: {
+      'yetimhane-karsilama': 'Децата нè пречекуваат во сиропиталиштето',
+      'yetimhane-yemek': 'Заеднички оброк во сиропиталиштето',
+      'yetimler-bulusma': 'Средба со децата',
+      'yetimhane-hos-geldiniz': '„Добредојдовте“ во сиропиталиште што го поддржуваме',
+      'yetimhane-yemek-masa': 'Делење оброци',
+      'kamp-zor-kosullar': 'Камп на семејства кои живеат во тешки услови',
+    },
   },
   projects: {
     eyebrow: 'Наши други проекти',

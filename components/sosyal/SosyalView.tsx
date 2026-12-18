@@ -6,8 +6,8 @@ import { SiteFooter } from '@/components/home/HomeSections';
 import { useHomeMotion } from '@/components/home/HomeMotion';
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
 import { GroupBrand, GroupStrip } from '@/components/site/GroupSwitcher';
-import { SectionTitle } from '@/components/tarim/TarimView';
-import { sosyalCopy } from '@/lib/sosyal-copy';
+import { Photo, SectionTitle } from '@/components/tarim/TarimView';
+import { SOSYAL_PHOTOS, sosyalCopy } from '@/lib/sosyal-copy';
 import { useSiteLanguage } from '@/lib/site-language';
 
 const AREA_ICONS = [Home, HandHeart];
@@ -70,6 +70,12 @@ export default function SosyalView() {
               </div>
             );
           })}
+        </div>
+        <h3 className="mx-auto mt-12 max-w-7xl text-lg font-extrabold sm:mt-16">{c.gallery.title}</h3>
+        <div className="mx-auto mt-4 grid max-w-7xl auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 lg:grid-cols-3">
+          {SOSYAL_PHOTOS.map((name) => (
+            <Photo key={name} dir="sosyal" name={name} caption={c.gallery.captions[name]} />
+          ))}
         </div>
       </section>
 
