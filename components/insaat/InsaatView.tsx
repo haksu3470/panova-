@@ -207,6 +207,19 @@ export default function InsaatView() {
             ))}
           </div>
 
+          {/* Sivas çiftlik */}
+          <article className="grid gap-8 lg:grid-cols-2 lg:items-center">
+            <div className="lg:order-2">
+              <ProjectText p={c.projects.sivas} />
+            </div>
+            <Photo dir="insaat" name="sivas-celik-cati" caption={cap['sivas-celik-cati']} className="aspect-[4/3]" />
+          </article>
+          <div className="grid auto-rows-[150px] grid-cols-2 gap-3 sm:auto-rows-[220px] sm:gap-4 lg:grid-cols-3">
+            {INSAAT_PHOTOS.sivas.filter((n) => n !== 'sivas-celik-cati').map((name) => (
+              <Photo key={name} dir="insaat" name={name} caption={cap[name]} />
+            ))}
+          </div>
+
           {/* Akhisar */}
           <article className="grid gap-8 lg:grid-cols-2 lg:items-center">
             <ProjectText p={c.projects.akhisar} />
