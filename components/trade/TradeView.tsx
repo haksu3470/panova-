@@ -6,8 +6,9 @@ import { SiteFooter } from '@/components/home/HomeSections';
 import { useHomeMotion } from '@/components/home/HomeMotion';
 import { LanguageSwitcher } from '@/components/site/LanguageSwitcher';
 import { GroupBrand, GroupStrip } from '@/components/site/GroupSwitcher';
-import { SectionTitle } from '@/components/tarim/TarimView';
+import { Photo, SectionTitle } from '@/components/tarim/TarimView';
 import { company } from '@/lib/company';
+import { tarimCopy } from '@/lib/tarim-copy';
 import { tradeCopy } from '@/lib/trade-copy';
 import { useSiteLanguage } from '@/lib/site-language';
 
@@ -17,12 +18,15 @@ const CARD_HOVER = 'transition duration-200 hover:-translate-y-1 hover:shadow-lg
 const revealDelay = (index: number) => ({ '--reveal-delay': `${index * 90}ms` }) as CSSProperties;
 // Karar (5.12): Trade iletişimi yalnız e-posta + Kuzey Makedonya hattı, form yok.
 const TRADE_PHONE = company.phones[0];
+// Karar Tablosu #265 (18.12): Trade görselleri depodaki kendi Tarım fotoğraflarımız; alt metinler tarim-copy'den.
+const PRODUCE_STRIP = ['kavun-kasa', 'kapya-biber-hasat', 'kapya-biber-tarlasi'];
 
 export default function TradeView() {
   const { currentLang, changeLanguage } = useSiteLanguage();
   const c = tradeCopy[currentLang] ?? tradeCopy.en;
   // Sayfa TR/EN/MK; SQ ve AR İngilizce açılır (Tarım ve İnşaat sayfalarıyla aynı kural).
   const pageLang = currentLang === 'tr' || currentLang === 'mk' ? currentLang : 'en';
+  const cap = tarimCopy[pageLang].produce.captions;
   const rootRef = useRef<HTMLDivElement>(null);
   useHomeMotion(rootRef, [currentLang]);
 
@@ -43,13 +47,14 @@ export default function TradeView() {
 
       <section className="relative overflow-hidden bg-slate-900 bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 px-4 py-14 text-white sm:px-6 sm:py-24 lg:px-8">
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(46,125,50,0.4),transparent_60%)]" />
-        <div className="relative z-10 mx-auto max-w-4xl text-center">
+        <div className="relative z-10 mx-auto grid max-w-7xl gap-12 lg:grid-cols-2 lg:items-center">
+        <div className="text-center lg:text-start">
           <span className="mb-4 inline-block rounded-full border border-emerald-800 bg-emerald-950 px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
             {c.hero.eyebrow}
           </span>
           <h1 className="mb-4 text-3xl font-black leading-tight tracking-tight text-balance sm:mb-6 sm:text-5xl">{c.hero.title}</h1>
-          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-on-dark-muted sm:text-lg">{c.hero.lead}</p>
-          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+          <p className="mx-auto max-w-2xl text-sm leading-relaxed text-on-dark-muted sm:text-lg lg:mx-0">{c.hero.lead}</p>
+          <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
             <a href="#iletisim" className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-solid px-6 py-3.5 text-sm font-bold text-on-dark hover:bg-brand">
               <Mail aria-hidden className="h-4 w-4" /> {c.hero.cta}
             </a>
@@ -57,6 +62,10 @@ export default function TradeView() {
               {c.hero.ctaSecondary} <ArrowRight aria-hidden className="h-4 w-4" />
             </a>
           </div>
+        </div>
+        <div className="mx-auto w-full max-w-xl overflow-hidden rounded-3xl border border-white/10 shadow-2xl">
+          <img src="/tarim/kavun-hasat-yigini.jpg" alt={cap['kavun-hasat-yigini']} className="aspect-[4/3] w-full object-cover" />
+        </div>
         </div>
         <nav aria-label={c.nav.services} className="relative z-10 mx-auto mt-12 max-w-7xl">
           <ul className="flex flex-nowrap gap-x-5 overflow-x-auto whitespace-nowrap pb-2 text-xs font-semibold text-on-dark-muted sm:justify-center sm:text-sm">
@@ -81,6 +90,11 @@ export default function TradeView() {
               </div>
             );
           })}
+        </div>
+        <div className="mx-auto mt-8 grid max-w-7xl grid-cols-2 gap-3 sm:mt-10 sm:gap-4 lg:grid-cols-3">
+          {PRODUCE_STRIP.map((name, i) => (
+            <Photo key={name} dir="tarim" name={name} caption={cap[name]} className={`aspect-[4/3] ${i === 0 ? 'col-span-2 lg:col-span-1' : ''}`} />
+          ))}
         </div>
       </section>
 
