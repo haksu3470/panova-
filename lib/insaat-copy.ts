@@ -10,10 +10,13 @@ export const INSAAT_PHOTOS = {
   /** Somali proje galerisi (kapak ve "saha tecrübesi" bölümünde olmayanlar). */
   somaliGallery: ['somali-sondaj', 'somali-temel-ekip', 'somali-perde-duvar', 'somali-kolon-dokum', 'somali-karkas', 'somali-cephe', 'somali-koridor', 'somali-proje-toplantisi'],
   florya: ['florya-havuz', 'florya-yemekhane', 'florya-bilgisayar', 'florya-sinema', 'florya-trafik-bahcesi'],
+  /** Sivas hayvancılık çiftliği (2019, Karar Tablosu #271). */
+  /** Önce/sonra: 'sivas-saha' (2019 inşaat) ve 'sivas-sonra' (bugün, videodan kare). */
+  sivas: ['sivas-celik-cati', 'sivas-temel-beton', 'sivas-celik-montaj', 'sivas-ahir-iskelet', 'sivas-konstruksiyon', 'sivas-is-makinesi', 'sivas-bina-ahir', 'sivas-ahir-bugun'],
   akhisar: ['akhisar-tadilat', 'akhisar-kaba-insaat', 'akhisar-yerden-isitma', 'akhisar-cati', 'akhisar-ev', 'akhisar-salon', 'akhisar-mutfak', 'akhisar-banyo'],
 } as const;
 
-type PhotoName = (typeof INSAAT_PHOTOS)[keyof typeof INSAAT_PHOTOS][number] | 'florya-once' | 'florya-sonra';
+type PhotoName = (typeof INSAAT_PHOTOS)[keyof typeof INSAAT_PHOTOS][number] | 'florya-once' | 'florya-sonra' | 'sivas-saha' | 'sivas-sonra';
 type Project = { tag: string; title: string; text: string; points: string[] };
 
 export type InsaatCopy = {
@@ -22,7 +25,7 @@ export type InsaatCopy = {
   hero: { eyebrow: string; title: string; lead: string; cta: string; ctaSecondary: string; facts: { value: string; label: string }[] };
   nav: { projects: string; services: string; contact: string };
   harsh: { eyebrow: string; title: string; text: string };
-  projects: { eyebrow: string; title: string; lead: string; somali: Project; florya: Project & { before: string; after: string }; akhisar: Project };
+  projects: { eyebrow: string; title: string; lead: string; somali: Project; florya: Project & { before: string; after: string }; akhisar: Project; sivas: Project & { before: string; after: string } };
   services: { eyebrow: string; title: string; lead: string; items: { title: string; text: string }[] };
   captions: Record<PhotoName, string>;
   contact: {
@@ -78,6 +81,14 @@ const tr: InsaatCopy = {
       text: 'Kaba inşaattan çatıya, yerden ısıtmadan mutfak ve banyoya kadar tüm işleri yürüttük.',
       points: ['Kaba inşaat ve çatı', 'Yerden ısıtma ve tesisat', 'Mutfak ve banyo', 'Bahçe ve peyzaj'],
     },
+    sivas: {
+      tag: 'Sivas · Hayvancılık',
+      title: 'Hayvancılık çiftliği, temelden çelik ahıra',
+      text: '2019\'da Sivas\'ta bir hayvancılık çiftliğinin inşaatını yürüttük: temel betonundan çelik konstrüksiyon ahırlara ve çiftlik binasına kadar.',
+      points: ['Temel ve saha hazırlığı', 'Çelik konstrüksiyon ahır', 'Briket duvar ve beton zemin', 'Çiftlik binası'],
+      before: 'Önce',
+      after: 'Bugün',
+    },
   },
   services: {
     eyebrow: 'Neler yaparız',
@@ -119,6 +130,16 @@ const tr: InsaatCopy = {
     'akhisar-salon': 'Manzaralı salon',
     'akhisar-mutfak': 'Mutfak',
     'akhisar-banyo': 'Banyo',
+    'sivas-celik-cati': 'Sivas: çelik ahır iskeleti',
+    'sivas-temel-beton': 'Temel betonu dökümü',
+    'sivas-saha': 'Sivas: 2019, inşaat sürerken',
+    'sivas-sonra': 'Sivas: bugün çiftlik binası',
+    'sivas-bina-ahir': 'Çiftlik binası ve ahırlar',
+    'sivas-ahir-bugun': 'Bugün ahırda kuzular',
+    'sivas-celik-montaj': 'Vinçle çelik montajı',
+    'sivas-ahir-iskelet': 'Ahır iskeleti ve beton zemin',
+    'sivas-konstruksiyon': 'Çelik konstrüksiyon',
+    'sivas-is-makinesi': 'İş makinesi ve malzeme',
   },
   contact: {
     eyebrow: 'İletişim',
@@ -181,6 +202,14 @@ const en: InsaatCopy = {
       text: 'We handled everything from the shell and roof to underfloor heating, kitchen and bathroom.',
       points: ['Shell and roof', 'Underfloor heating and plumbing', 'Kitchen and bathroom', 'Garden and landscaping'],
     },
+    sivas: {
+      tag: 'Sivas · Livestock',
+      title: 'Livestock farm, from foundations to steel barns',
+      text: 'In 2019 we built a livestock farm in Sivas, from the foundation concrete to the steel-frame barns and the farm building.',
+      points: ['Foundations and site preparation', 'Steel-frame barns', 'Block walls and concrete floors', 'Farm building'],
+      before: 'Before',
+      after: 'Today',
+    },
   },
   services: {
     eyebrow: 'What we do',
@@ -222,6 +251,16 @@ const en: InsaatCopy = {
     'akhisar-salon': 'Living room with a view',
     'akhisar-mutfak': 'Kitchen',
     'akhisar-banyo': 'Bathroom',
+    'sivas-celik-cati': 'Sivas: steel barn frame',
+    'sivas-temel-beton': 'Pouring the foundation concrete',
+    'sivas-saha': 'Sivas: 2019, under construction',
+    'sivas-sonra': 'Sivas: the farm building today',
+    'sivas-bina-ahir': 'Farm building and barns',
+    'sivas-ahir-bugun': 'Lambs in the barn today',
+    'sivas-celik-montaj': 'Steel erection with a crane',
+    'sivas-ahir-iskelet': 'Barn frame and concrete floor',
+    'sivas-konstruksiyon': 'Steel structure',
+    'sivas-is-makinesi': 'Machinery and materials',
   },
   contact: {
     eyebrow: 'Contact',
@@ -284,6 +323,14 @@ const mk: InsaatCopy = {
       text: 'Ги водевме сите работи, од грубата градба и покривот до подното греење, кујната и бањата.',
       points: ['Груба градба и покрив', 'Подно греење и инсталации', 'Кујна и бања', 'Двор и озеленување'],
     },
+    sivas: {
+      tag: 'Сивас · Сточарство',
+      title: 'Сточарска фарма, од темели до челични штали',
+      text: 'Во 2019 година изградивме сточарска фарма во Сивас, од бетонските темели до челичните штали и зградата на фармата.',
+      points: ['Темели и подготовка на теренот', 'Челични штали', 'Ѕидови од блокови и бетонски подови', 'Зграда на фармата'],
+      before: 'Пред',
+      after: 'Денес',
+    },
   },
   services: {
     eyebrow: 'Што правиме',
@@ -325,6 +372,16 @@ const mk: InsaatCopy = {
     'akhisar-salon': 'Дневна соба со поглед',
     'akhisar-mutfak': 'Кујна',
     'akhisar-banyo': 'Бања',
+    'sivas-celik-cati': 'Сивас: челична конструкција на штала',
+    'sivas-temel-beton': 'Леење бетон за темели',
+    'sivas-saha': 'Сивас: 2019, во изградба',
+    'sivas-sonra': 'Сивас: зградата на фармата денес',
+    'sivas-bina-ahir': 'Зграда на фармата и штали',
+    'sivas-ahir-bugun': 'Јагниња во шталата денес',
+    'sivas-celik-montaj': 'Монтажа на челик со кран',
+    'sivas-ahir-iskelet': 'Конструкција на штала и бетонски под',
+    'sivas-konstruksiyon': 'Челична конструкција',
+    'sivas-is-makinesi': 'Градежна машина и материјал',
   },
   contact: {
     eyebrow: 'Контакт',

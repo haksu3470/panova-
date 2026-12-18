@@ -22,7 +22,7 @@ const GROUP_UNITS: { key: 'hr' | 'agriculture' | 'construction' | 'trade' | 'soc
   { key: 'agriculture', href: '/tarim', Icon: Sprout },
   { key: 'construction', href: '/insaat', Icon: HardHat },
   { key: 'trade', href: '/trade', Icon: Globe2 },
-  { key: 'social', href: null, Icon: HeartHandshake },
+  { key: 'social', href: '/sosyal-projeler', Icon: HeartHandshake },
 ];
 
 const GROUP_COPY: Record<Language, { title: string; lead: string; here: string; visit: string; soon: string; social: { name: string; tagline: string } }> = {

@@ -15,7 +15,7 @@ const UNITS: { key: GroupUnit; href: string | null }[] = [
   { key: 'agri', href: '/tarim' },
   { key: 'construction', href: '/insaat' },
   { key: 'trade', href: '/trade' },
-  { key: 'social', href: null },
+  { key: 'social', href: '/sosyal-projeler' },
 ];
 
 type Labels = Record<GroupUnit, string> & { short: Record<GroupUnit, string>; soon: string; nav: string; home: string };
