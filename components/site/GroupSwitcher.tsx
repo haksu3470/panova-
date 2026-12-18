@@ -14,7 +14,7 @@ const UNITS: { key: GroupUnit; href: string | null }[] = [
   { key: 'hr', href: '/' },
   { key: 'agri', href: '/tarim' },
   { key: 'construction', href: '/insaat' },
-  { key: 'trade', href: null },
+  { key: 'trade', href: '/trade' },
   { key: 'social', href: null },
 ];
 
