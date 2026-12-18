@@ -8,15 +8,15 @@ import type { Language } from './dictionary';
 export const INSAAT_PHOTOS = {
   somali: ['somali-hastane-deniz', 'somali-kalip-deniz', 'somali-vinc', 'somali-saha-kosullari', 'somali-hastane-bina'],
   /** Somali proje galerisi (kapak ve "saha tecrübesi" bölümünde olmayanlar). */
-  somaliGallery: ['somali-sondaj', 'somali-temel-ekip', 'somali-perde-duvar', 'somali-kolon-dokum', 'somali-karkas', 'somali-cephe', 'somali-koridor', 'somali-proje-toplantisi'],
+  somaliGallery: ['somali-hastane-havadan', 'somali-sondaj', 'somali-temel-ekip', 'somali-perde-duvar', 'somali-kolon-dokum', 'somali-karkas', 'somali-cephe', 'somali-koridor', 'somali-proje-toplantisi'],
   florya: ['florya-havuz', 'florya-yemekhane', 'florya-bilgisayar', 'florya-sinema', 'florya-trafik-bahcesi'],
   /** Sivas hayvancılık çiftliği (2019, Karar Tablosu #271). */
-  /** Önce/sonra: 'sivas-saha' (2019 inşaat) ve 'sivas-sonra' (bugün, videodan kare). */
-  sivas: ['sivas-celik-cati', 'sivas-temel-beton', 'sivas-celik-montaj', 'sivas-ahir-iskelet', 'sivas-konstruksiyon', 'sivas-is-makinesi', 'sivas-bina-ahir', 'sivas-ahir-bugun'],
+  /** Önce/sonra: 'sivas-saha' (2019 inşaat) ve 'sivas-sonra' (bugün). Galeride 5 inşaat + 3 bugün karesi. */
+  sivas: ['sivas-celik-cati', 'sivas-temel-beton', 'sivas-celik-montaj', 'sivas-ahir-iskelet', 'sivas-konstruksiyon', 'sivas-bina-ahir', 'sivas-sigirlar', 'sivas-ova'],
   akhisar: ['akhisar-tadilat', 'akhisar-kaba-insaat', 'akhisar-yerden-isitma', 'akhisar-cati', 'akhisar-ev', 'akhisar-salon', 'akhisar-mutfak', 'akhisar-banyo'],
 } as const;
 
-type PhotoName = (typeof INSAAT_PHOTOS)[keyof typeof INSAAT_PHOTOS][number] | 'florya-once' | 'florya-sonra' | 'sivas-saha' | 'sivas-sonra';
+type PhotoName = (typeof INSAAT_PHOTOS)[keyof typeof INSAAT_PHOTOS][number] | 'florya-once' | 'florya-sonra' | 'sivas-saha' | 'sivas-sonra' | 'somali-hastane-bugun';
 type Project = { tag: string; title: string; text: string; points: string[] };
 
 export type InsaatCopy = {
@@ -25,7 +25,7 @@ export type InsaatCopy = {
   hero: { eyebrow: string; title: string; lead: string; cta: string; ctaSecondary: string; facts: { value: string; label: string }[] };
   nav: { projects: string; services: string; contact: string };
   harsh: { eyebrow: string; title: string; text: string };
-  projects: { eyebrow: string; title: string; lead: string; somali: Project; florya: Project & { before: string; after: string }; akhisar: Project; sivas: Project & { before: string; after: string } };
+  projects: { eyebrow: string; title: string; lead: string; somali: Project & { before: string; after: string }; florya: Project & { before: string; after: string }; akhisar: Project; sivas: Project & { before: string; after: string } };
   services: { eyebrow: string; title: string; lead: string; items: { title: string; text: string }[] };
   captions: Record<PhotoName, string>;
   contact: {
@@ -66,6 +66,8 @@ const tr: InsaatCopy = {
       title: 'Hastane, arsadan anahtar teslime',
       text: 'Bir yardım kuruluşunun desteğiyle kurulan hastanenin arsa alımından teslimine kadar tüm sürecini yürüttük. Bugün bölgede çok tercih edilen bir hastane.',
       points: ['Arsa ve izin süreci', 'Betonarme karkas ve kaba inşaat', 'Yerel ekiplerin eğitimi', 'Anahtar teslim'],
+      before: 'İnşaat',
+      after: 'Bugün',
     },
     florya: {
       tag: 'İstanbul Florya · Eğitim',
@@ -134,12 +136,14 @@ const tr: InsaatCopy = {
     'sivas-temel-beton': 'Temel betonu dökümü',
     'sivas-saha': 'Sivas: 2019, inşaat sürerken',
     'sivas-sonra': 'Sivas: bugün çiftlik binası',
-    'sivas-bina-ahir': 'Çiftlik binası ve ahırlar',
-    'sivas-ahir-bugun': 'Bugün ahırda kuzular',
+    'sivas-bina-ahir': 'Bugün çiftlik evi ve ahırlar',
+    'sivas-sigirlar': 'Bugün çiftlikte sığırlar',
+    'sivas-ova': 'Ovada çiftliğin genel görünümü',
+    'somali-hastane-bugun': 'Hastane bugün, kıyıdan',
+    'somali-hastane-havadan': 'Hastane binası, havadan',
     'sivas-celik-montaj': 'Vinçle çelik montajı',
     'sivas-ahir-iskelet': 'Ahır iskeleti ve beton zemin',
     'sivas-konstruksiyon': 'Çelik konstrüksiyon',
-    'sivas-is-makinesi': 'İş makinesi ve malzeme',
   },
   contact: {
     eyebrow: 'İletişim',
@@ -187,6 +191,8 @@ const en: InsaatCopy = {
       title: 'A hospital, from land to handover',
       text: 'Backed by an aid organisation, we ran the whole process from buying the land to handover. Today it is one of the most used hospitals in the area.',
       points: ['Land and permits', 'Reinforced concrete frame', 'Training local crews', 'Turnkey handover'],
+      before: 'Construction',
+      after: 'Today',
     },
     florya: {
       tag: 'Istanbul Florya · Education',
@@ -255,12 +261,14 @@ const en: InsaatCopy = {
     'sivas-temel-beton': 'Pouring the foundation concrete',
     'sivas-saha': 'Sivas: 2019, under construction',
     'sivas-sonra': 'Sivas: the farm building today',
-    'sivas-bina-ahir': 'Farm building and barns',
-    'sivas-ahir-bugun': 'Lambs in the barn today',
+    'sivas-bina-ahir': 'Farmhouse and barns today',
+    'sivas-sigirlar': 'Cattle on the farm today',
+    'sivas-ova': 'The farm on the plain',
+    'somali-hastane-bugun': 'The hospital today, from the coast',
+    'somali-hastane-havadan': 'The hospital building from the air',
     'sivas-celik-montaj': 'Steel erection with a crane',
     'sivas-ahir-iskelet': 'Barn frame and concrete floor',
     'sivas-konstruksiyon': 'Steel structure',
-    'sivas-is-makinesi': 'Machinery and materials',
   },
   contact: {
     eyebrow: 'Contact',
@@ -308,6 +316,8 @@ const mk: InsaatCopy = {
       title: 'Болница, од земјиште до клуч',
       text: 'Со поддршка од хуманитарна организација го водевме целиот процес, од купување на земјиштето до предавање. Денес е една од најпосетуваните болници во регионот.',
       points: ['Земјиште и дозволи', 'Армиранобетонска конструкција', 'Обука на локални екипи', 'Предавање до клуч'],
+      before: 'Изградба',
+      after: 'Денес',
     },
     florya: {
       tag: 'Истанбул Флорја · Образование',
@@ -376,12 +386,14 @@ const mk: InsaatCopy = {
     'sivas-temel-beton': 'Леење бетон за темели',
     'sivas-saha': 'Сивас: 2019, во изградба',
     'sivas-sonra': 'Сивас: зградата на фармата денес',
-    'sivas-bina-ahir': 'Зграда на фармата и штали',
-    'sivas-ahir-bugun': 'Јагниња во шталата денес',
+    'sivas-bina-ahir': 'Фармската куќа и шталите денес',
+    'sivas-sigirlar': 'Говеда на фармата денес',
+    'sivas-ova': 'Фармата на полето',
+    'somali-hastane-bugun': 'Болницата денес, од брегот',
+    'somali-hastane-havadan': 'Зградата на болницата од воздух',
     'sivas-celik-montaj': 'Монтажа на челик со кран',
     'sivas-ahir-iskelet': 'Конструкција на штала и бетонски под',
     'sivas-konstruksiyon': 'Челична конструкција',
-    'sivas-is-makinesi': 'Градежна машина и материјал',
   },
   contact: {
     eyebrow: 'Контакт',
