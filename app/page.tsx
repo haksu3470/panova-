@@ -21,7 +21,7 @@ const GROUP_UNITS: { key: 'hr' | 'agriculture' | 'construction' | 'trade' | 'soc
   { key: 'hr', href: '/', Icon: Users },
   { key: 'agriculture', href: '/tarim', Icon: Sprout },
   { key: 'construction', href: '/insaat', Icon: HardHat },
-  { key: 'trade', href: null, Icon: Globe2 },
+  { key: 'trade', href: '/trade', Icon: Globe2 },
   { key: 'social', href: null, Icon: HeartHandshake },
 ];
 
